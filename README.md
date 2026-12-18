@@ -9,7 +9,7 @@
 
 Almost every corner of DeFi lets the borrowing rate float. **Fixed-Rate Protocols** – published at [fixedrateprotocol.com](https://fixedrateprotocol.com/) under the *Rate.Lock* motif – is a landscape brief on the small set of teams trying to nail the rate down for a fixed term: the niche living beneath variable-rate giants like Aave and Morpho Blue. It walks eleven core protocols page by page, routes one worked example (borrow 10 ETH for three months) through ten different rate-discovery mechanisms, and then does the thing most landscape decks skip – nets the TVL out and admits how small the live field really is.
 
-The conclusion is still unflattering to its own subject, but it is not the conclusion the August 2026 edition reached. Then, the field was Wildcat and Liquity V2 and the best-funded attempt had launched into silence. By 18 December 2026 Morpho Midnight (~$202M) is the largest book here and Wildcat (~$129M outstanding) is second; together they are 76% of a ~$437M field. Strip Midnight out and the other ten shrank by a third during 2026. The institutional RWA tier next door – ~$14.5B of tokenized Treasuries – is still roughly 33× bigger.
+The conclusion is still unflattering to its own subject, but it is not the conclusion the August 2026 edition reached. Then, the field was Wildcat and Liquity V2 and the best-funded attempt had launched into silence. By 18 December 2026 Morpho Midnight (~$202M) is the largest book here and Wildcat (~$129M outstanding) is second; together they are 76% of a ~$437M field. Strip Midnight out and the other ten, taken together, shrank by a third during 2026, even though Wildcat, Fira and Exactly each grew. The institutional RWA tier next door – ~$14.5B of tokenized Treasuries – is still roughly 33× bigger.
 
 Written as an R3 landscape brief; published in case it saves anyone else the fortnight of protocol-doc archaeology.
 
@@ -23,7 +23,7 @@ A single scrolling deck of 15 numbered pages plus a closing panel, with a sticky
 - **02 · Why the niche exists** – what fixed-rate and fixed-term actually mean, why borrowers want them (cash-flow planning, institutional mandates, hedging, structured products), and the three structural reasons the slice stays small: liquidity fragmentation across maturities, rollover risk, and capital-efficiency drag.
 - **03 · Worked example** – *borrow 10 ETH for three months*, routed through ten native mechanisms side by side. The clearest single page for seeing how differently each protocol discovers a rate.
 - **04 · Cross-cutting** – the field sliced six ways: rate discovery, collateral model, capital efficiency and leverage, flexibility vs. predictability, maturity/scale, and the institutional/RWA lens.
-- **05 · What moved in 2026** – nine small-multiple charts, one per protocol, from DefiLlama's daily series. One protocol grew; almost everything else shrank.
+- **05 · What moved in 2026** – nine small-multiple charts, one per protocol, from DefiLlama's daily series. One protocol added ~$200M; the rest, together, lost a third.
 - **06 · The comparison matrix** – all eleven protocols against mechanism, fixed term, rate-setter, collateral/risk, status and size, and chains, ranked by net TVL. On tablets and phones each row becomes a card.
 - **07 · Morpho Midnight** – the offer-book bet, its growth since launch, and what early exits cost (an analysis supplied by IRIS, attributed as such).
 - **08 · IRIS** – the solver bet: a four-step account of how a fixed quote is laid over a variable-rate loan, a schematic of who pays when, and what is still unproven.
@@ -53,7 +53,7 @@ Ranked by net TVL, DefiLlama, 18 December 2026.
 ## The headline findings
 
 - **Still two names – just not the same two.** Morpho Midnight and Wildcat are 76% of the field. Nobody else is above $45M.
-- **All of 2026's growth is one protocol.** The field was ~$352M on 1 January and ~$437M on 18 December. Without Midnight it is ~$235M, down a third.
+- **All of 2026's net growth is one protocol.** The field was ~$352M on 1 January and ~$437M on 18 December. Without Midnight it is ~$235M, down a third: Wildcat, Fira and Exactly added ~$68M between them, while Liquity V2, FiRM, Term and TermMax lost ~$183M.
 - **The August verdict on Midnight was wrong, or at least early.** It went from ~$1.9M to ~$202M in five months, most of it in ten days in late October – which reads as a distribution event rather than a market forming slowly. The brief now says so on its cover.
 - **Fira's headline is still doing the marketing.** Nearly all of its ~$408M loan book is one market in which the Usual DAO, which owns Fira, is the only lender, at 0%. Net TVL is ~$37M – real, growing, and an order of magnitude smaller. Net TVL remains the only honest cross-protocol ruler, so the brief ranks on it throughout.
 - **Scale was never the survival trait.** Notional peaked near $976M in 2021 and still wound down after the November 2025 Balancer hack. Goldfinch voted itself into maintenance mode in June 2026. Term Finance lost $8.5M to a malicious governance proposal in August 2026 and sits at a fraction of its former liquidity.
