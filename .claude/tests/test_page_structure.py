@@ -3,6 +3,7 @@
 No dependencies: the page is parsed with regular expressions on purpose, so the
 test runs anywhere Python does.
 """
+import json
 import re
 import struct
 import unittest
@@ -80,6 +81,21 @@ class PageStructureTest(unittest.TestCase):
         data = (ROOT / "og.png").read_bytes()
         self.assertEqual(data[:8], b"\x89PNG\r\n\x1a\n")
         self.assertEqual(struct.unpack(">II", data[16:24]), (1200, 630))
+
+    def test_deploy_config_serves_the_page_and_nothing_else(self) -> None:
+        # Plain JSON on purpose, so this parses without a JSONC reader.
+        config = json.loads((ROOT / "wrangler.jsonc").read_text(encoding="utf-8"))
+        self.assertEqual(config["name"], "fixedrateprotocol")
+        self.assertEqual(config["assets"]["directory"], ".")
+        self.assertRegex(config["compatibility_date"], r"^\d{4}-\d{2}-\d{2}$")
+        # The assets directory is the repo root, so everything that is not the
+        # site has to be listed here or it becomes publicly fetchable.
+        ignored = (ROOT / ".assetsignore").read_text(encoding="utf-8").split()
+        for path in (".git", ".claude", "wrangler.jsonc", "README.md", ".assetsignore"):
+            self.assertIn(path, ignored)
+        for served in ("index.html", "og.png"):
+            self.assertNotIn(served, ignored)
+            self.assertTrue((ROOT / served).is_file())
 
 
 if __name__ == "__main__":
