@@ -2,34 +2,33 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Fixed-Rate Borrowing Protocols – DeFi Landscape Brief</title>
-<meta name="description" content="A side-by-side of eleven DeFi protocols that let a borrower lock a fixed interest rate – ten live and Iris Credit on testnet – plus the ~$15B institutional RWA tier next door.">
+<meta name="description" content="A side-by-side of eleven DeFi protocols that let a borrower lock a fixed interest rate – a ~$437M field led by Morpho Midnight and Wildcat, with IRIS newly live – plus the ~$14.5B tokenized-Treasury tier next door. Data as of 18 Dec 2026.">
+<link rel="canonical" href="https://fixedrateprotocol.com/">
 
 <!-- Favicon – inline SVG padlock (the Rate.Lock motif); no external file needed -->
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%231A1816%22%2F%3E%3Cpath%20d%3D%22M11%2015%20V12%20a5%205%200%200%201%2010%200%20V15%22%20fill%3D%22none%22%20stroke%3D%22%23F2EBDD%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%2F%3E%3Crect%20x%3D%228.5%22%20y%3D%2214.5%22%20width%3D%2215%22%20height%3D%2210.6%22%20rx%3D%222.2%22%20fill%3D%22%23C44A36%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2218.7%22%20r%3D%221.7%22%20fill%3D%22%231A1816%22%2F%3E%3Crect%20x%3D%2215.2%22%20y%3D%2219.5%22%20width%3D%221.6%22%20height%3D%223.4%22%20rx%3D%220.8%22%20fill%3D%22%231A1816%22%2F%3E%3C%2Fsvg%3E">
 <meta name="theme-color" content="#1A1816">
 
-<!-- Social preview / Open Graph -->
-<!-- IMPORTANT: og:image / twitter:image must be an ABSOLUTE https URL for link
-     previews to render on X, LinkedIn, Slack, Facebook, iMessage, etc. The
-     relative filename below assumes Fixed-rate-v4-og.png sits beside this page
-     when hosted. Once you know the URL, replace both with e.g.
-     https://your-domain.com/Fixed-rate-v4-og.png (and set og:url to the page). -->
+<!-- Social preview / Open Graph. og:image and twitter:image must stay ABSOLUTE
+     https URLs – link unfurlers do not resolve relative paths. og.png (1200x630)
+     sits beside this page; regenerate it when the headline numbers change. -->
 <meta property="og:type" content="article">
-<meta property="og:title" content="Eleven ways to lock a borrowing rate. Ten live, Iris Credit next.">
-<meta property="og:description" content="A side-by-side of eleven DeFi fixed-rate protocols – ten live and Iris Credit on testnet – plus the ~$15B institutional RWA tier next door.">
-<meta property="og:image" content="Fixed-rate-v4-og.png">
+<meta property="og:url" content="https://fixedrateprotocol.com/">
+<meta property="og:title" content="Eleven ways to lock a borrowing rate. Two hold three-quarters of the money.">
+<meta property="og:description" content="Eleven DeFi fixed-rate protocols, netted and ranked: a ~$437M field led by Morpho Midnight and Wildcat, IRIS newly live, and the ~$14.5B tokenized-Treasury tier next door. Data as of 18 Dec 2026.">
+<meta property="og:image" content="https://fixedrateprotocol.com/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Rate.Lock landscape brief – eleven DeFi fixed-rate protocols, ten live, Iris Credit on testnet, and the ~$15B tokenized-Treasury tier next door.">
+<meta property="og:image:alt" content="Rate.Lock landscape brief – eleven DeFi fixed-rate protocols ranked by net TVL, led by Morpho Midnight and Wildcat, as of 18 Dec 2026.">
 <meta property="og:site_name" content="R3 – DeFi Landscape Brief">
 
 <!-- Twitter / X card -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Eleven ways to lock a borrowing rate. Ten live, Iris Credit next.">
-<meta name="twitter:description" content="A side-by-side of eleven DeFi fixed-rate protocols – ten live and Iris Credit on testnet – plus the ~$15B institutional RWA tier next door.">
-<meta name="twitter:image" content="Fixed-rate-v4-og.png">
+<meta name="twitter:title" content="Eleven ways to lock a borrowing rate. Two hold three-quarters of the money.">
+<meta name="twitter:description" content="Eleven DeFi fixed-rate protocols, netted and ranked: a ~$437M field led by Morpho Midnight and Wildcat, IRIS newly live, and the ~$14.5B tokenized-Treasury tier next door. Data as of 18 Dec 2026.">
+<meta name="twitter:image" content="https://fixedrateprotocol.com/og.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -42,13 +41,27 @@
     --muted: #6B6359;
     --rule: #D9D1C0;
     --accent: #C44A36;
+    --accent-ink: #A93B29;   /* accent for small text – 5.3:1 on paper, where --accent is 4.0:1 */
     --accent-soft: #F4D8CF;
     --highlight: #F5E69A;
     --olive: #7A6E4F;
     --label: #5A5247;
+    --context: #8C8273;      /* de-emphasis chart mark – 3.2:1 on paper */
+    --card: rgba(255,255,255,0.42);
+    --pad-x: clamp(20px, 6vw, 80px);
+    --nav-h: 52px;
   }
 
   * { box-sizing: border-box; }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scroll-padding-top: calc(var(--nav-h) + 8px);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
 
   html, body {
     margin: 0;
@@ -60,14 +73,72 @@
     line-height: 1.55;
     -webkit-font-smoothing: antialiased;
   }
+  body { overflow-wrap: break-word; }
+
+  a { color: inherit; }
+  a:focus-visible, summary:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 1px;
+  }
 
   .deck {
     max-width: 1280px;
     margin: 0 auto;
   }
 
+  /* STICKY SECTION NAV */
+  .deck-nav {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    height: var(--nav-h);
+    padding: 0 var(--pad-x);
+    padding-left: max(var(--pad-x), env(safe-area-inset-left));
+    padding-right: max(var(--pad-x), env(safe-area-inset-right));
+    background: rgba(242, 235, 221, 0.94);
+    border-bottom: 1px solid var(--rule);
+  }
+  @supports ((-webkit-backdrop-filter: blur(8px)) or (backdrop-filter: blur(8px))) {
+    .deck-nav {
+      background: rgba(242, 235, 221, 0.82);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+    }
+  }
+  .deck-nav .logo { text-decoration: none; flex: none; }
+  .nav-links {
+    display: flex;
+    gap: 4px;
+    margin-left: auto;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .nav-links::-webkit-scrollbar { display: none; }
+  .nav-links a {
+    flex: none;
+    display: flex;
+    align-items: center;
+    height: var(--nav-h);
+    padding: 0 10px;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-weight: 500;
+    color: var(--label);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .nav-links a:hover { color: var(--accent-ink); }
+
   .slide {
-    padding: 72px 80px 56px;
+    padding: 72px var(--pad-x) 56px;
+    padding-left: max(var(--pad-x), env(safe-area-inset-left));
+    padding-right: max(var(--pad-x), env(safe-area-inset-right));
     border-bottom: 1px solid var(--rule);
     min-height: 720px;
     display: flex;
@@ -84,13 +155,15 @@
   .slide.dark .footer-text { color: #B5AC9D; }
 
   .slide.dark .rule { border-color: #3a342e; }
+  .slide.dark .top-bar { color: #B5AC9D; }
+  .slide.dark .logo { color: #F2EBDD; }
 
   /* HEADER */
   .top-bar {
-    position: relative;
     display: flex;
     justify-content: space-between;
-    align-items: center;
+    align-items: baseline;
+    gap: 20px;
     font-size: 11px;
     letter-spacing: 0.18em;
     color: var(--label);
@@ -99,19 +172,20 @@
   }
   .top-bar[data-slide]::after {
     content: attr(data-slide);
-    position: absolute;
-    right: 0;
-    top: 0;
+    flex: none;
     font-size: 13px;
     letter-spacing: 0.3em;
-    color: var(--accent);
+    color: var(--accent-ink);
   }
+  .top-bar[data-slide=""]::after { content: none; }
   .slide.dark .top-bar[data-slide]::after { color: #B5AC9D; }
 
   /* PROTOCOL BADGE */
   .protocol-badge {
     display: inline-flex;
     align-items: stretch;
+    max-width: 100%;
+    margin-bottom: 24px;
   }
   .protocol-badge .num-block {
     background: var(--accent);
@@ -131,11 +205,19 @@
     padding: 10px 22px;
     font-family: 'Fraunces', serif;
     font-size: 26px;
-    line-height: 1;
+    line-height: 1.1;
     letter-spacing: -0.01em;
     text-transform: none;
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    min-width: 0;
+  }
+  .protocol-badge .name-block .prelaunch-badge {
+    margin-left: 0;
+    border-color: #F2EBDD;
+    color: #F2EBDD;
   }
   .top-bar.protocol-bar { margin-bottom: 32px; }
 
@@ -156,16 +238,18 @@
     color: var(--label);
     font-weight: 500;
   }
+  .label.kicker { color: var(--accent-ink); margin-bottom: 14px; }
 
   /* HEADLINES */
   h1.cover {
     font-family: 'Fraunces', serif;
     font-weight: 400;
-    font-size: 92px;
-    line-height: 0.95;
+    font-size: clamp(40px, 9.6vw, 76px);
+    line-height: 0.98;
     letter-spacing: -0.02em;
-    margin: 24px 0 32px;
+    margin: 12px 0 22px;
     color: var(--ink);
+    text-wrap: balance;
   }
   h1.cover em {
     font-style: italic;
@@ -176,22 +260,24 @@
   h2 {
     font-family: 'Fraunces', serif;
     font-weight: 400;
-    font-size: 44px;
+    font-size: clamp(28px, 6.6vw, 44px);
     line-height: 1.1;
     letter-spacing: -0.015em;
     margin: 16px 0 28px;
     color: var(--ink);
+    text-wrap: balance;
   }
   h2 em { font-style: italic; }
 
   h3 {
     font-family: 'Fraunces', serif;
     font-weight: 400;
-    font-size: 28px;
+    font-size: clamp(23px, 5.4vw, 28px);
     margin: 0 0 12px;
     line-height: 1.2;
   }
   h3 em { font-style: italic; }
+  h3 .site { font-size: 14px; color: var(--muted); white-space: nowrap; }
 
   h4 {
     font-family: 'Inter', sans-serif;
@@ -215,6 +301,15 @@
     max-width: 720px;
     line-height: 1.5;
   }
+  .subtitle.lede { font-size: clamp(16.5px, 2.2vw, 19px); max-width: 940px; margin-bottom: 32px; }
+
+  .plain-list { padding-left: 18px; margin: 0; }
+  .plain-list li { margin-bottom: 6px; }
+  .h4-aside { text-transform: none; letter-spacing: 0; color: var(--muted); }
+  .subtitle a, .figure figcaption a, .small a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--accent); }
+  .small { font-size: 13.5px; }
+  .note { font-size: 12.5px; color: var(--muted); margin-top: 10px; }
+  .muted { color: var(--muted); }
 
   /* HIGHLIGHT */
   .hl {
@@ -222,12 +317,13 @@
     padding: 0 4px;
   }
   .hl-accent {
-    color: var(--accent);
+    color: var(--accent-ink);
   }
 
   /* COVER */
   .cover-slide {
     min-height: 0;
+    padding-top: 56px;
     padding-bottom: 32px;
     background:
       linear-gradient(var(--bg), var(--bg)),
@@ -239,7 +335,8 @@
   .cover-meta {
     display: flex;
     justify-content: space-between;
-    margin-top: 64px;
+    gap: 20px 28px;
+    margin-top: 56px;
     padding-top: 24px;
     border-top: 1px solid var(--rule);
   }
@@ -249,6 +346,7 @@
     font-size: 18px;
     margin: 0;
   }
+  .cover-meta a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--accent); }
 
   /* GRID LAYOUTS */
   .two-col {
@@ -263,6 +361,8 @@
     gap: 48px;
     flex: 1;
   }
+  .two-col > *, .two-col-asym > * { min-width: 0; }
+  .cover-slide .two-col-asym { gap: 56px; grid-template-columns: 1.35fr 1fr; }
 
   .stat {
     font-family: 'Fraunces', serif;
@@ -289,9 +389,11 @@
     padding: 22px 26px;
     border-radius: 2px;
   }
-  .callout h4 { color: var(--accent); margin-bottom: 6px; }
+  .callout h4 { color: var(--accent-ink); margin-bottom: 6px; }
   .callout p { margin: 4px 0; }
   .callout .stat-sm { color: var(--accent); }
+  .callout.spaced { margin-top: 24px; }
+  .callout > p:only-child, .callout > p:last-child { margin-bottom: 0; }
 
   .callout-dark {
     background: #2a2520;
@@ -343,13 +445,31 @@
     width: 14%;
   }
   table.matrix a {
-    color: var(--accent);
+    color: var(--accent-ink);
     text-decoration: none;
     border-bottom: 1px solid transparent;
   }
   table.matrix a:hover { border-bottom-color: var(--accent); }
   table.matrix tbody tr { transition: background 0.15s ease; }
-  table.matrix tbody tr:hover { background: rgba(196,74,54,0.04); }
+
+  /* STATUS PILL */
+  .pill {
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 1px;
+    border: 1px solid var(--label);
+    color: var(--label);
+    white-space: nowrap;
+    vertical-align: 1px;
+  }
+  .pill.live { border-color: var(--ink); background: var(--ink); color: #F2EBDD; }
+  .pill.new { border-color: var(--accent-ink); background: var(--accent-ink); color: #fff; }
+  .pill.legacy { border-style: dashed; }
+  .tvl { display: block; margin-top: 5px; }
 
   /* DEFAULT TABLE */
   table.defaults {
@@ -369,6 +489,7 @@
     font-weight: 500;
     border-bottom: 1px solid var(--ink);
   }
+  table.defaults thead th:first-child { width: 22%; }
   table.defaults tbody td {
     padding: 14px;
     border-bottom: 1px solid var(--rule);
@@ -385,6 +506,7 @@
   }
 
   /* PROTOCOL CARDS */
+  .protocol-stack { margin-top: 12px; }
   .protocol-grid {
     display: grid;
     grid-template-columns: 60px 1fr 220px;
@@ -394,6 +516,7 @@
     align-items: start;
   }
   .protocol-grid:last-child { border-bottom: none; }
+  .protocol-grid > * { min-width: 0; }
   .num {
     font-family: 'Fraunces', serif;
     font-size: 36px;
@@ -403,10 +526,11 @@
   .protocol-grid .body p { margin: 0 0 10px; font-size: 14px; line-height: 1.55; }
   .protocol-grid .body ul { margin: 8px 0 0; padding-left: 18px; font-size: 13.5px; line-height: 1.55; }
   .protocol-grid .body ul li { margin-bottom: 6px; }
+  .protocol-grid .body h3 a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--accent); }
   .edge {
     font-family: 'Fraunces', serif;
     font-style: italic;
-    color: var(--accent);
+    color: var(--accent-ink);
     font-size: 16px;
     line-height: 1.3;
     border-left: 1px solid var(--accent);
@@ -428,15 +552,17 @@
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 32px 48px;
+    margin-top: 16px;
   }
   .obs {
     border-top: 1px solid var(--ink);
     padding-top: 16px;
+    min-width: 0;
   }
   .obs .obs-num {
     font-family: 'Fraunces', serif;
     font-size: 14px;
-    color: var(--accent);
+    color: var(--accent-ink);
     margin-bottom: 6px;
   }
   .obs h3 {
@@ -445,12 +571,14 @@
   }
   .obs ul { margin: 0; padding-left: 18px; font-size: 13.5px; line-height: 1.55; }
   .obs ul li { margin-bottom: 4px; }
-  .obs ul li strong { color: var(--accent); font-weight: 500; }
+  .obs ul li strong { color: var(--accent-ink); font-weight: 500; }
 
   /* FOOTER */
   .footer {
     display: flex;
     justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px 24px;
     margin-top: auto;
     padding-top: 32px;
     font-size: 11px;
@@ -458,18 +586,24 @@
     text-transform: uppercase;
     color: var(--label);
   }
+  .slide.dark .footer { color: #B5AC9D; }
+  .slide.dark .footer a { color: #F2EBDD; text-decoration: none; border-bottom: 1px solid var(--accent); }
 
   /* CLOSING */
   .closing h1 {
     font-family: 'Fraunces', serif;
     font-weight: 400;
-    font-size: 56px;
+    font-size: clamp(31px, 7.6vw, 56px);
     line-height: 1.1;
     letter-spacing: -0.015em;
     max-width: 1000px;
+    margin: 24px 0 0.5em;
+    text-wrap: balance;
   }
   .closing h1 em { font-style: italic; }
   .closing .accent-dot { color: var(--accent); }
+  .closing .subtitle { color: #B5AC9D; max-width: 880px; margin-top: 8px; }
+  .closing .subtitle strong { color: #DDD5C5; }
 
   .closing-stats {
     display: grid;
@@ -479,6 +613,7 @@
     padding-top: 32px;
     border-top: 1px solid var(--rule);
   }
+  .slide.dark .closing-stats { border-top-color: #3a342e; }
   .closing-stats .stat-block .stat-sm {
     font-size: 32px;
   }
@@ -489,57 +624,7 @@
   }
   .slide.dark .closing-stats .stat-block p { color: #B5AC9D; }
   .slide.dark .closing-stats .stat-block .stat-sm { color: #F2EBDD; }
-  .slide.dark .closing-stats .stat-block .stat-sm .accent { color: var(--accent); }
-
-  /* TOC */
-  .toc {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px 48px;
-    margin-top: 32px;
-  }
-  .toc a {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    padding: 14px 0;
-    border-bottom: 1px solid var(--rule);
-    text-decoration: none;
-    color: var(--ink);
-    font-family: 'Fraunces', serif;
-    font-size: 18px;
-  }
-  .toc a:hover { color: var(--accent); }
-  .toc a .num-sm {
-    font-family: 'Inter', sans-serif;
-    font-size: 11px;
-    letter-spacing: 0.16em;
-    color: var(--label);
-  }
-
-  /* WATERFALL VIZ */
-  .waterfall {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    margin-top: 16px;
-  }
-  .tier {
-    padding: 14px 18px;
-    border: 1px solid var(--rule);
-    background: rgba(255,255,255,0.4);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 13px;
-  }
-  .tier.senior { border-left: 3px solid var(--olive); }
-  .tier.mid { border-left: 3px solid #C99B6E; }
-  .tier.junior { border-left: 3px solid var(--accent); background: var(--accent-soft); }
-  .tier .tier-name { font-family: 'Fraunces', serif; font-size: 16px; }
-  .tier .tier-yield { color: var(--accent); font-weight: 500; }
-  .tier { transition: transform 0.2s ease, box-shadow 0.2s ease; }
-  .tier:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+  .slide.dark .closing-stats .stat-block .stat-sm .accent { color: #E0674F; }
 
   /* Body emphasis */
   strong { font-weight: 600; }
@@ -557,26 +642,11 @@
     margin: 16px 0 24px;
     color: var(--ink);
   }
-  .glossary-bar strong { font-weight: 600; color: var(--accent); }
-  .glossary-bar .sep { color: var(--rule); margin: 0 8px; }
+  .glossary-bar strong { font-weight: 600; color: var(--accent-ink); }
+  .glossary-bar strong.plain { color: var(--ink); }
+  .glossary-bar .sep { color: #C9A99F; margin: 0 8px; }
 
   /* MATRIX – header protocol dots, row icons, alternation, takeaway */
-  table.matrix thead th .proto-dot {
-    display: inline-block;
-    width: 8px;
-    height: 8px;
-    border-radius: 1px;
-    margin-right: 8px;
-    vertical-align: middle;
-  }
-  table.matrix tbody td .proto-dot {
-    display: inline-block;
-    width: 8px;
-    height: 8px;
-    border-radius: 1px;
-    margin-right: 8px;
-    vertical-align: middle;
-  }
   table.matrix tbody tr:nth-child(even) td { background: rgba(0,0,0,0.018); }
   table.matrix tbody tr:hover td { background: rgba(196,74,54,0.05); }
   table.matrix tr.matrix-takeaway td {
@@ -589,7 +659,7 @@
     border-bottom: none;
   }
   table.matrix tr.matrix-takeaway td:first-child {
-    color: var(--accent);
+    color: #E0674F;
     font-family: 'Inter', sans-serif;
     font-size: 11px;
     letter-spacing: 0.18em;
@@ -604,14 +674,14 @@
     letter-spacing: 0.22em;
     text-transform: uppercase;
     font-weight: 600;
-    color: var(--accent);
+    color: var(--accent-ink);
     background: var(--accent-soft);
     padding: 4px 9px;
     margin-bottom: 14px;
   }
   .proof-headline .battle-figure {
     font-family: 'Fraunces', serif;
-    font-size: 56px;
+    font-size: clamp(48px, 12vw, 64px);
     line-height: 1.05;
     letter-spacing: -0.02em;
     color: var(--ink);
@@ -620,88 +690,564 @@
     padding-bottom: 4px;
     margin-bottom: 14px;
   }
-  .proof-headline .battle-figure .num { color: var(--accent); }
+  .proof-headline .battle-figure .num { color: var(--accent); font-size: inherit; }
+  .proof-headline p { font-size: 14.5px; color: var(--muted); max-width: 440px; }
 
   /* PRE-LAUNCH BADGE */
   .prelaunch-badge {
     display: inline-block;
+    font-family: 'Inter', sans-serif;
     font-size: 10px;
-    letter-spacing: 0.22em;
+    line-height: 1.5;
+    letter-spacing: 0.2em;
     text-transform: uppercase;
     font-weight: 600;
-    color: var(--accent);
+    color: var(--accent-ink);
     border: 1px solid var(--accent);
     padding: 3px 8px;
     margin-left: 10px;
     vertical-align: middle;
     border-radius: 1px;
+    white-space: nowrap;
+  }
+
+  /* ============ FIGURES ============ */
+  .figure { margin: 0; }
+  .figure-title {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--label);
+    font-weight: 500;
+    margin: 0 0 12px;
+  }
+  .figure figcaption, .fig-note {
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--muted);
+    margin-top: 12px;
+  }
+
+  /* RANKED BARS – one row per item: name · bar · value at the tip.
+     One series, so one colour; the accent marks the row the text is about. */
+  .bars {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    --name-w: 150px;
+    --val-w: 76px;
+  }
+  .bars > li {
+    display: grid;
+    grid-template-columns: var(--name-w) minmax(0, 1fr);
+    column-gap: 16px;
+    align-items: center;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .bars > li:last-child { border-bottom: none; }
+  .bars .b-name { font-size: 14.5px; line-height: 1.3; min-width: 0; }
+  .bars .b-name a { color: var(--ink); text-decoration: none; font-weight: 600; }
+  .bars .b-name a:hover { color: var(--accent-ink); }
+  .bars .b-name strong { font-weight: 600; }
+  .bars .b-how { display: block; font-size: 12px; color: var(--muted); line-height: 1.35; margin-top: 1px; }
+  .bars .b-track { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .bars .b-fill {
+    flex: none;
+    display: block;
+    height: 12px;
+    width: max(3px, calc((100% - var(--val-w)) * var(--v) / var(--max)));
+    background: var(--context);
+    border-radius: 0 4px 4px 0;
+  }
+  .bars > li.is-key .b-fill { background: var(--accent); }
+  .bars > li.is-none .b-fill { width: 0; }
+  .bars .b-val {
+    font-family: 'Fraunces', serif;
+    font-size: 16px;
+    line-height: 1;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .bars > li.is-none .b-val { font-family: 'Inter', sans-serif; font-size: 12px; color: var(--muted); }
+  .bars.compact > li { padding: 7px 0; }
+  .bars.on-dark > li { border-bottom-color: #3a342e; }
+  .bars.on-dark .b-name, .bars.on-dark .b-val { color: #F2EBDD; }
+  .bars.on-dark .b-how { color: #B5AC9D; }
+  .bars.on-dark .b-fill { background: #8C8273; }
+  .bars.on-dark > li.is-key .b-fill { background: #E0674F; }
+
+  /* HOW-IT-WORKS FLOW */
+  .flow {
+    list-style: none;
+    margin: 20px 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    counter-reset: step;
+  }
+  .flow > li {
+    position: relative;
+    padding: 22px 22px 20px 0;
+    border-top: 2px solid var(--ink);
+    counter-increment: step;
+    min-width: 0;
+  }
+  .flow > li + li { padding-left: 22px; }
+  .flow > li::before {
+    content: counter(step, decimal-leading-zero);
+    position: absolute;
+    top: -15px;
+    left: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    font-family: 'Fraunces', serif;
+    font-size: 13px;
+    line-height: 28px;
+    text-align: center;
+    box-shadow: 0 0 0 5px var(--bg);
+  }
+  .flow > li + li::before { left: 22px; }
+  .flow .f-verb {
+    font-family: 'Fraunces', serif;
+    font-size: 24px;
+    line-height: 1.15;
+    margin: 6px 0 6px;
+  }
+  .flow .f-who {
+    font-size: 10.5px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--label);
+    font-weight: 500;
+  }
+  .flow p { font-size: 13.5px; line-height: 1.55; margin: 0; }
+  .flow .f-fact {
+    display: inline-block;
+    margin-top: 10px;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--accent-ink);
+    background: var(--accent-soft);
+    padding: 3px 8px;
+  }
+
+  /* SVG FIGURES */
+  .svg-fig { display: block; width: 100%; height: auto; overflow: visible; }
+  .svg-fig text { font-family: 'Inter', sans-serif; fill: var(--muted); }
+  .svg-fig .t-strong { fill: var(--ink); font-weight: 600; }
+  .svg-fig .t-accent { fill: var(--accent-ink); font-weight: 600; }
+
+  /* STAT TILES */
+  .tiles {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 18px;
+  }
+  .tile {
+    background: var(--card);
+    border: 1px solid var(--rule);
+    border-top: 2px solid var(--ink);
+    padding: 16px 18px 18px;
+    min-width: 0;
+  }
+  .tile .t-label {
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--label);
+    font-weight: 500;
+  }
+  .tile .t-value {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(34px, 8vw, 44px);
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+    margin: 8px 0 4px;
+  }
+  .tile .t-value .accent { color: var(--accent); }
+  .tile .t-value .arrow { color: var(--context); font-size: 0.6em; vertical-align: 0.12em; margin: 0 0.12em; }
+  .tile p { font-size: 13px; line-height: 1.5; color: var(--muted); margin: 0; }
+  .tile .t-viz { margin: 12px 0 10px; }
+
+  /* meter – one ratio against a whole; track is a lighter step of the same hue */
+  .meter {
+    height: 10px;
+    border-radius: 5px;
+    background: var(--accent-soft);
+    overflow: hidden;
+  }
+  .meter > i { display: block; height: 100%; width: calc(var(--pct) * 1%); background: var(--accent); border-radius: 5px 0 0 5px; }
+
+  /* pair – two bars on one baseline (before → after) */
+  .pair { display: grid; gap: 6px; }
+  .pair > div { display: flex; align-items: center; gap: 8px; font-size: 11.5px; color: var(--muted); }
+  .pair i { display: block; height: 10px; width: calc((100% - 132px) * var(--v) / var(--max)); min-width: 3px; background: var(--context); border-radius: 0 4px 4px 0; }
+  .pair .is-key i { background: var(--accent); }
+  .pair b { font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+
+  /* term strip – the part of a term actually used vs. the whole term paid for */
+  .term-strip { position: relative; height: 10px; border-radius: 5px; background: var(--accent-soft); }
+  .term-strip > i { position: absolute; inset: 0 auto 0 0; width: calc(var(--pct) * 1%); background: var(--ink); border-radius: 5px 0 0 5px; }
+  .term-strip > b { position: absolute; top: -5px; bottom: -5px; left: calc(var(--pct) * 1%); width: 2px; margin-left: -1px; background: var(--accent); }
+  .term-key { display: flex; justify-content: space-between; gap: 8px; font-size: 11px; color: var(--muted); margin-top: 7px; }
+
+  /* TIMELINE */
+  .timeline {
+    list-style: none;
+    margin: 18px 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(118px, 1fr));
+    gap: 0;
+  }
+  .timeline > li {
+    position: relative;
+    padding: 18px 14px 0 0;
+    border-top: 1px solid var(--ink);
+    font-size: 12.5px;
+    line-height: 1.4;
+    min-width: 0;
+  }
+  .timeline > li::before {
+    content: "";
+    position: absolute;
+    top: -5px;
+    left: 0;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--ink);
+    box-shadow: 0 0 0 3px var(--bg);
+  }
+  .timeline > li.is-end::before { background: var(--bg); border: 2px solid var(--ink); width: 9px; height: 9px; }
+  .timeline > li.is-key::before { background: var(--accent); }
+  .timeline time {
+    display: block;
+    font-size: 10.5px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--label);
+    font-weight: 500;
+    margin-bottom: 3px;
+  }
+  .timeline strong { font-weight: 600; }
+  .timeline-key { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 11.5px; color: var(--muted); margin-top: 16px; }
+  .timeline-key span::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--ink); margin-right: 7px; vertical-align: -1px; }
+  .timeline-key span.k-end::before { background: var(--bg); border: 2px solid var(--ink); }
+  .timeline-key span.k-key::before { background: var(--accent); }
+
+  /* UNIT STRIP – one square per unit of scale */
+  .units { display: grid; grid-template-columns: repeat(var(--cols, 25), 1fr); gap: 3px; max-width: 520px; }
+  .units i { display: block; aspect-ratio: 1; background: #4a433b; border-radius: 1px; }
+  .units i.is-key { background: #E0674F; }
+
+
+  /* SMALL MULTIPLES – one 2026 trajectory per protocol. The SVG is stretched to
+     its box (non-scaling strokes); every label is HTML so it stays legible on a phone. */
+  .spark-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 26px 32px;
+    margin-top: 8px;
+  }
+  .spark-card { border-top: 1px solid var(--ink); padding-top: 12px; min-width: 0; }
+  .spark-card.is-key { border-top: 2px solid var(--accent); padding-top: 11px; }
+  .spark-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .spark-head .s-name { font-family: 'Fraunces', serif; font-size: 20px; line-height: 1.2; }
+  .spark-head .s-name a { color: var(--ink); text-decoration: none; }
+  .spark-head .s-name a:hover { color: var(--accent-ink); }
+  .spark-head .s-now { font-family: 'Fraunces', serif; font-size: 20px; line-height: 1.2; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .spark-plot { position: relative; height: 68px; margin: 10px 0 7px; border-bottom: 1px solid var(--rule); }
+  .spark-plot.tall { height: 150px; }
+  .spark-plot svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; }
+  .spark-plot .s-area { fill: rgba(26, 24, 22, 0.07); stroke: none; }
+  .spark-plot .s-line { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+  .is-key .spark-plot .s-area { fill: var(--accent-soft); }
+  .is-key .spark-plot .s-line { stroke: var(--accent); stroke-width: 2; }
+  .s-mark { position: absolute; top: 0; bottom: 0; left: calc(var(--x) * 1%); width: 0; border-left: 1px dashed var(--context); }
+  .s-mark > span {
+    position: absolute; top: 0; left: 5px;
+    font-size: 10.5px; line-height: 1.25; color: var(--label); white-space: nowrap;
+    background: rgba(242, 235, 221, 0.86); padding: 0 2px;
+  }
+  .s-mark.flip > span { left: auto; right: 5px; }
+  .s-mark.low > span { top: auto; bottom: 3px; }
+  .spark-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 10px; font-size: 12px; line-height: 1.5; color: var(--muted); }
+  .spark-foot > span { white-space: nowrap; }
+  .spark-foot b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+  /* LINE CHART – two series, one axis; legend carries the end values */
+  .chart-legend { display: flex; flex-wrap: wrap; gap: 4px 24px; font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+  .chart-legend span { display: inline-flex; align-items: baseline; gap: 8px; white-space: nowrap; }
+  .chart-legend i { display: inline-block; width: 18px; height: 0; border-top: 3px solid var(--accent); transform: translateY(-4px); }
+  .chart-legend .k-loans i { border-top: 2px solid var(--ink); }
+  .chart-legend b { font-family: 'Fraunces', serif; font-weight: 400; font-size: 19px; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .chart-plot { position: relative; height: 210px; margin-left: 46px; border-bottom: 1px solid var(--ink); }
+  .chart-plot svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; }
+  .chart-plot .g { position: absolute; left: 0; right: 0; top: calc(var(--y) * 1%); border-top: 1px solid var(--rule); }
+  .chart-plot .g > span { position: absolute; right: 100%; top: -8px; margin-right: 8px; font-size: 11px; color: var(--muted); white-space: nowrap; }
+  .chart-plot .c-area { fill: var(--accent-soft); stroke: none; }
+  .chart-plot .c-tvl { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; }
+  .chart-plot .c-loans { fill: none; stroke: var(--ink); stroke-width: 1.75; stroke-linejoin: round; }
+  .chart-plot .s-mark > span { top: calc(var(--y, 0) * 1%); font-size: 11px; color: var(--ink); }
+  .chart-x { position: relative; height: 22px; margin-left: 46px; font-size: 11px; color: var(--muted); }
+  .chart-x span { position: absolute; top: 6px; left: calc(var(--x) * 1%); transform: translateX(-50%); }
+  .chart-x span:first-child { transform: none; }
+
+  /* SCHEMATIC – an explanatory drawing, labelled as such */
+  .schematic-plot { position: relative; height: 190px; margin: 4px 0 0 0; border-left: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+  .schematic-plot svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; }
+  .schematic-plot .sc-pay { fill: var(--accent-soft); stroke: none; }
+  .schematic-plot .sc-keep { fill: rgba(26, 24, 22, 0.08); stroke: none; }
+  .schematic-plot .sc-var { fill: none; stroke: var(--ink); stroke-width: 1.75; stroke-linejoin: round; }
+  .schematic-plot .sc-fixed { fill: none; stroke: var(--accent); stroke-width: 2.5; }
+  .sc-label { position: absolute; left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); font-size: 11.5px; line-height: 1.25; color: var(--ink); white-space: nowrap; }
+  .sc-label.c { transform: translateX(-50%); text-align: center; }
+  .sc-label.r { left: auto; right: calc((100 - var(--x)) * 1%); text-align: right; }
+  .sc-label b { font-weight: 600; }
+  .sc-label.tag { background: rgba(242, 235, 221, 0.86); padding: 0 3px; }
+  .schematic-axes { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-top: 6px; }
+
+  /* COVER – then/now line under the headline figure */
+  .then-now { font-size: 13px; color: var(--muted); margin: -4px 0 14px; font-variant-numeric: tabular-nums; }
+  .then-now b { color: var(--ink); font-weight: 600; }
+
+  /* CLOSING – scale strip */
+  .scale { margin-top: 36px; margin-bottom: 36px; }
+  .scale .units { margin-bottom: 12px; }
+  .scale p { font-size: 13px; color: #B5AC9D; margin: 0; max-width: 620px; }
+  .scale p b { color: #F2EBDD; font-weight: 600; }
+
+  .section-gap { margin-top: 32px; }
+  .section-gap-sm { margin-top: 20px; }
+  .ul-tight { margin: 0; padding-left: 18px; }
+  .ul-tight li { margin-bottom: 6px; }
+
+  /* SCROLL-IN – rows and cards ease in as they enter the viewport, where the browser
+     supports scroll-driven animations and the reader has not asked for reduced motion.
+     Only opacity and offset move: a bar's length is data and is never animated. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      @keyframes rise-in { from { opacity: 0.25; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+      .bars > li, .spark-card, .tile, .flow > li, .timeline > li, .obs, .protocol-grid, .closing-stats .stat-block {
+        animation: rise-in linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 14%;
+      }
+    }
+  }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 1080px) {
+    .cover-slide .two-col-asym { gap: 40px; }
+    .spark-grid { grid-template-columns: repeat(2, 1fr); }
+    .flow { grid-template-columns: repeat(2, 1fr); row-gap: 34px; }
+    .flow > li:nth-child(odd) { padding-left: 0; }
+    .flow > li:nth-child(odd)::before { left: 0; }
+    .flow > li:nth-child(even) { padding-left: 22px; }
+    .flow > li:nth-child(even)::before { left: 22px; }
+  }
+
+  /* Matrix becomes cards before it would need to scroll sideways */
+  @media (max-width: 960px) {
+    /* matrix → cards */
+    .matrix-wrap { overflow: visible; }
+    table.matrix, table.matrix tbody, table.matrix tr, table.matrix td { display: block; width: auto; }
+    table.matrix { font-size: 14.5px; line-height: 1.5; }
+    table.matrix thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    table.matrix tbody tr {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px 18px;
+      padding: 18px 16px 18px;
+      margin-bottom: 12px;
+      border: 1px solid var(--rule);
+      border-top: 2px solid var(--ink);
+      background: var(--card);
+    }
+    table.matrix tbody td, table.matrix tbody tr:nth-child(even) td, table.matrix tbody tr:hover td { padding: 0; border: none; background: none; min-width: 0; }
+    table.matrix tbody td:first-child { grid-column: 1 / -1; width: auto; font-family: 'Fraunces', serif; font-size: 22px; font-weight: 400; line-height: 1.2; color: var(--ink); }
+    table.matrix tbody td:first-child a { color: var(--ink); border-bottom: 1px solid var(--accent); }
+    table.matrix tbody td.wide { grid-column: 1 / -1; }
+    table.matrix tbody td[data-label]::before {
+      content: attr(data-label);
+      display: block;
+      font-size: 10.5px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--label);
+      font-weight: 500;
+      margin-bottom: 3px;
+    }
+    table.matrix tr.matrix-takeaway { background: var(--ink); border-color: var(--ink); }
+    table.matrix tr.matrix-takeaway td { grid-column: 1 / -1; padding: 0; font-size: 15px; background: none !important; }
+  }
+  @media (min-width: 600px) and (max-width: 960px) {
+    table.matrix tbody tr { grid-template-columns: repeat(4, 1fr); gap: 16px 22px; padding: 20px 22px; }
+    table.matrix tbody td.wide { grid-column: span 2; }
+    table.matrix tr.matrix-takeaway td { padding: 0; }
   }
 
   @media (max-width: 900px) {
-    .slide { padding: 40px 32px; }
-    .two-col, .two-col-asym, .obs-grid, .closing-stats, .toc { grid-template-columns: 1fr; }
-    h1.cover { font-size: 56px; }
-    h2 { font-size: 32px; }
-    .protocol-grid { grid-template-columns: 1fr; }
-    .matrix-wrap { overflow-x: auto; }
-    table.matrix { font-size: 11.5px; }
-    .two-col, .obs-grid { gap: 40px; }
+    .slide { padding-top: 48px; padding-bottom: 40px; min-height: 0; }
+    h1.cover br, h2 br, .closing h1 br { display: none; }
+    .top-bar { margin-bottom: 36px; }
+    .two-col, .two-col-asym, .obs-grid, .cover-slide .two-col-asym { grid-template-columns: 1fr; }
+    .two-col, .two-col-asym, .obs-grid, .cover-slide .two-col-asym { gap: 36px; }
+    .closing-stats { grid-template-columns: repeat(2, 1fr); gap: 28px 24px; margin-top: 40px; }
+    .protocol-grid { grid-template-columns: 44px 1fr; gap: 14px 16px; }
+    .protocol-grid .edge { grid-column: 2; }
+    .tiles { grid-template-columns: 1fr; }
+    .cover-meta { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 44px; }
+    .proof-headline p { max-width: none; }
+    .nav-links { margin-left: 0; margin-right: calc(var(--pad-x) * -1); padding-right: var(--pad-x); mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); }
+  }
+
+  /* Phones – tables become stacked cards, type steps up, forced line breaks go */
+  @media (max-width: 720px) {
+    html, body { font-size: 16px; }
+    .subtitle { font-size: 16px; }
+    .small, .protocol-grid .body p, .protocol-grid .body ul, .obs ul, .flow p { font-size: 15px; }
+    .glossary-bar { font-size: 14px; padding: 14px 16px; }
+    .spark-grid { grid-template-columns: 1fr; gap: 24px; }
+    .spark-plot { height: 76px; }
+    .spark-plot.tall { height: 130px; }
+    .chart-plot { height: 190px; margin-left: 40px; }
+    .chart-x { margin-left: 40px; }
+    .schematic-plot { height: 180px; }
+    .then-now { font-size: 14px; }
+    .tile p, .fig-note, .figure figcaption, .note { font-size: 13.5px; }
+    .glossary-bar .sep { display: block; height: 8px; overflow: hidden; color: transparent; margin: 0; }
+    .callout { padding: 18px 18px; }
+    .cover-meta { grid-template-columns: repeat(2, 1fr); }
+    .cover-meta .col p { font-size: 16px; }
+    .protocol-badge .num-block { font-size: 22px; padding: 10px 14px; }
+    .protocol-badge .name-block { font-size: 21px; padding: 10px 14px; }
+    .protocol-grid { grid-template-columns: 1fr; gap: 10px; padding: 26px 0; }
+    .protocol-grid .num { font-size: 15px; color: var(--accent-ink); letter-spacing: 0.04em; }
+    .protocol-grid .num::before { content: "No. "; font-family: 'Inter', sans-serif; font-size: 10.5px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--label); }
+    .protocol-grid .edge { grid-column: 1; margin-top: 4px; }
+    .prelaunch-badge { margin-left: 0; white-space: normal; }
+    h3 .prelaunch-badge { display: table; margin-top: 8px; }
+    .footer { font-size: 10px; letter-spacing: 0.14em; flex-direction: column; }
+    .flow { grid-template-columns: 1fr; row-gap: 0; margin-left: 14px; }
+    .flow > li:nth-child(n) { border-top: none; border-left: 2px solid var(--ink); padding: 0 0 26px 28px; }
+    .flow > li:nth-child(n):last-child { padding-bottom: 4px; border-left-color: transparent; }
+    .flow > li:nth-child(n)::before { left: -15px; top: -2px; }
+    .flow .f-verb { margin-top: 2px; }
+    .timeline { grid-template-columns: 1fr; margin-left: 5px; }
+    .timeline > li { border-top: none; border-left: 1px solid var(--ink); padding: 0 0 18px 20px; display: grid; grid-template-columns: 78px minmax(0, 1fr); column-gap: 10px; align-items: baseline; }
+    .timeline > li:last-child { padding-bottom: 0; }
+    .timeline > li::before { top: 3px; left: -5px; }
+    .timeline time { margin: 0; }
+
+    /* ranked bars: bar drops under the name */
+    .bars > li { grid-template-columns: 1fr; row-gap: 6px; padding: 11px 0; }
+    .bars .b-how { display: inline; margin-left: 6px; }
+    .bars .b-how::before { content: "· "; }
+
+    /* worked example → stacked rows */
+    table.defaults, table.defaults tbody, table.defaults tr, table.defaults td { display: block; width: auto; }
+    table.defaults thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    table.defaults { font-size: 15px; }
+    table.defaults tbody tr { padding: 14px 0; border-bottom: 1px solid var(--rule); }
+    table.defaults tbody td { padding: 0; border: none; }
+    table.defaults tbody td:first-child { font-size: 19px; margin-bottom: 4px; }
+  }
+
+  @media (max-width: 400px) {
+    .closing-stats .stat-block .stat-sm { font-size: 28px; }
+    .cover-meta .col p { font-size: 15px; }
+    .nav-links a { padding: 0 8px; letter-spacing: 0.12em; }
+  }
+
+  @media print {
+    .deck-nav { display: none; }
+    .slide { min-height: 0; break-inside: avoid; }
+    * { animation: none !important; }
   }
 </style>
 </head>
 <body>
-<div class="deck">
+<div class="deck" id="top">
+
+  <nav class="deck-nav" aria-label="Sections">
+    <a class="logo" href="#top">Rate<span class="dot">.</span>Lock</a>
+    <div class="nav-links">
+      <a href="#field">Field</a>
+      <a href="#moved">2026</a>
+      <a href="#matrix">Matrix</a>
+      <a href="#midnight">Midnight</a>
+      <a href="#iris">IRIS</a>
+      <a href="#term">Protocols</a>
+      <a href="#rwa">RWA</a>
+      <a href="#graveyard">Graveyard</a>
+    </div>
+  </nav>
 
   <!-- ============ COVER ============ -->
-  <section class="slide cover-slide">
-    <span class="label" style="color: var(--accent); margin-bottom: 14px;">Fixed-Rate Borrowing in DeFi · Landscape Brief · June 2026 · updated August 2026</span>
+  <section class="slide cover-slide" id="field">
+    <span class="label kicker">Fixed-Rate Borrowing in DeFi · Landscape Brief · first published June 2026 · data as of 18 December 2026</span>
 
-    <h1 class="cover" style="font-size: 76px; margin: 12px 0 22px;">Eleven ways to lock<br>a borrowing rate. <em>Ten live,<br>one coming next</em><span class="accent-dot">.</span></h1>
+    <h1 class="cover">Eleven ways to lock <br>a borrowing rate. <em>Two hold <br>three-quarters of the money</em><span class="accent-dot">.</span></h1>
 
-    <p class="subtitle" style="font-size: 19px; max-width: 940px; margin-bottom: 32px;">
-      Every other corner of DeFi lets the borrowing rate float. Here, eleven teams are trying to nail it down for a fixed term &ndash; the niche beneath variable-rate giants like Aave and Morpho Blue. Ten protocols are live. The eleventh, <strong>Iris Credit</strong>, launched a curated testnet on <strong>11 August 2026</strong> with a different answer to the liquidity problem: borrowers sign intents, bonded solvers compete on fixed-rate quotes, then fund and manage the loan through existing variable-rate venues. It is an origination layer, not another maturity pool; mainnet is still ahead. The live DeFi-native field remains worth only a few hundred million and led by borrower-credit shop Wildcat. The honest caveat: the institutional RWA tier next door is ~50&times; bigger, and that is where the real money already sits.
+    <p class="subtitle lede">
+      Every other corner of DeFi lets the borrowing rate float. Here, eleven teams are trying to nail it down for a fixed term &ndash; the niche beneath variable-rate giants like Aave and Morpho Blue. In August this brief called the field two names, Wildcat and Liquity V2, and said the best-funded attempt had launched into silence. The data has since overruled that. <strong>Morpho Midnight</strong> went from ~$1.9M to <strong>~$202M</strong> and is now the largest book here; <strong>Wildcat</strong> is second on ~$129M of credit outstanding. Between them, the other nine that were already live ended 2026 a third smaller than they began it &ndash; Term Finance was exploited, TermMax&#x2019;s tracked liquidity all but vanished, Liquity V2 lost two-thirds &ndash; and only Wildcat, Fira and Exactly finished higher than they started. The eleventh entrant, <strong>IRIS</strong>, went live on Ethereum on <strong>10 November 2026</strong> with a different answer to the liquidity problem: no new pool at all &ndash; bonded solvers quote a fixed rate on top of Aave and Morpho. The honest caveat stands: the tokenized-Treasury tier next door is ~33&times; bigger.
     </p>
 
-    <div class="two-col-asym" style="gap: 56px;">
-      <div>
-        <h4 style="margin-bottom: 14px;">The eleven core protocols</h4>
-        <ul style="list-style: none; padding: 0; margin: 0; font-size: 14.5px; line-height: 1.5;">
-          <li style="padding: 9px 0; border-bottom: 1px solid var(--rule);"><strong>Morpho Midnight</strong> · offer-based fixed-term credit markets <span class="prelaunch-badge">Live 21 Jul &middot; ~$1.9M</span></li>
-          <li style="padding: 9px 0; border-bottom: 1px solid var(--rule);"><strong>Term Finance</strong> · weekly sealed-bid rate auctions</li>
-          <li style="padding: 9px 0; border-bottom: 1px solid var(--rule);"><strong>TermMax</strong> · tokenized bonds + AMM range orders</li>
-          <li style="padding: 9px 0; border-bottom: 1px solid var(--rule);"><strong>Fira</strong> · tokenized fixed-maturity bonds &ndash; <span class="hl-accent">big on paper, ~$5M once you net it</span></li>
-          <li style="padding: 9px 0; border-bottom: 1px solid var(--rule);"><strong>Secured Finance</strong> · on-chain order book for zero-coupon bonds</li>
-          <li style="padding: 9px 0; border-bottom: 1px solid var(--rule);"><strong>Inverse Finance (FiRM)</strong> · DOLA Borrowing Rights (DBR)</li>
-          <li style="padding: 9px 0; border-bottom: 1px solid var(--rule);"><strong>Exactly Protocol</strong> · per-maturity fixed-rate pools</li>
-          <li style="padding: 9px 0; border-bottom: 1px solid var(--rule);"><strong>IPOR</strong> · interest-rate swaps / hedging overlay</li>
-          <li style="padding: 9px 0; border-bottom: 1px solid var(--rule);"><strong>Iris Credit</strong> · bonded-solvers quote against variable-rate venues <span class="prelaunch-badge">Testnet live · mainnet next</span></li>
-          <li style="padding: 9px 0; border-bottom: 1px solid var(--rule);"><strong>Wildcat Finance</strong> · borrower-set custom credit markets</li>
-          <li style="padding: 9px 0;"><strong>Liquity V2</strong> · borrower-set rate on the BOLD stablecoin</li>
-        </ul>
-      </div>
+    <div class="two-col-asym">
+      <figure class="figure">
+        <h4 class="figure-title">The eleven core protocols · net TVL, 18 Dec 2026</h4>
+        <ol class="bars" style="--max: 202.3; --name-w: 176px;">
+          <li class="is-key" style="--v: 202.3"><span class="b-name"><a href="#midnight">Morpho Midnight</a><span class="b-how">offer book</span></span><span class="b-track"><span class="b-fill"></span><span class="b-val">$202M</span></span></li>
+          <li class="is-key" style="--v: 128.7"><span class="b-name"><a href="#overlay">Wildcat</a><span class="b-how">borrower-set credit · outstanding</span></span><span class="b-track"><span class="b-fill"></span><span class="b-val">$129M</span></span></li>
+          <li style="--v: 42.3"><span class="b-name"><a href="#overlay">Liquity V2</a><span class="b-how">borrower-set rate on BOLD</span></span><span class="b-track"><span class="b-fill"></span><span class="b-val">$42M</span></span></li>
+          <li style="--v: 36.8"><span class="b-name"><a href="#bonds">Fira</a><span class="b-how">fixed-maturity bond tokens</span></span><span class="b-track"><span class="b-fill"></span><span class="b-val">$37M</span></span></li>
+          <li style="--v: 14.3"><span class="b-name"><a href="#rights">Inverse · FiRM</a><span class="b-how">DBR borrowing rights</span></span><span class="b-track"><span class="b-fill"></span><span class="b-val">$14M</span></span></li>
+          <li style="--v: 9.6"><span class="b-name"><a href="#rights">Exactly</a><span class="b-how">per-maturity pools</span></span><span class="b-track"><span class="b-fill"></span><span class="b-val">$9.6M</span></span></li>
+          <li style="--v: 1.75"><span class="b-name"><a href="#term">Term Finance</a><span class="b-how">sealed-bid auctions</span></span><span class="b-track"><span class="b-fill"></span><span class="b-val">$1.8M</span></span></li>
+          <li style="--v: 0.51"><span class="b-name"><a href="#bonds">Secured Finance</a><span class="b-how">zero-coupon order book</span></span><span class="b-track"><span class="b-fill"></span><span class="b-val">$0.5M</span></span></li>
+          <li style="--v: 0.43"><span class="b-name"><a href="#overlay">IPOR</a><span class="b-how">rate swaps · legacy</span></span><span class="b-track"><span class="b-fill"></span><span class="b-val">$0.4M</span></span></li>
+          <li style="--v: 0.18"><span class="b-name"><a href="#bonds">TermMax</a><span class="b-how">bond AMM · tracked</span></span><span class="b-track"><span class="b-fill"></span><span class="b-val">$0.2M</span></span></li>
+          <li class="is-none" style="--v: 0"><span class="b-name"><a href="#iris">IRIS</a><span class="b-how">bonded-solver quotes</span></span><span class="b-track"><span class="b-fill"></span><span class="b-val">live 10 Nov · volume not disclosed</span></span></li>
+        </ol>
+        <figcaption>DefiLlama TVL, net of borrowed funds, 18 Dec 2026. Wildcat is credit outstanding &ndash; its lenders&#x2019; money is lent out, so TVL alone reads $6M. TermMax is DefiLlama&#x2019;s tracked figure and looks incomplete (page 10). IRIS originates on Aave, SparkLend and Morpho and has published no volume.</figcaption>
+      </figure>
 
       <div>
         <div class="proof-headline">
-          <span class="battle-label">Combined field size · loans + TVL, Jun 2026 · Midnight Aug 2026</span><br>
-          <span class="battle-figure"><span class="num">~$300M</span></span>
-          <p style="font-size: 14.5px; color: var(--muted); max-width: 320px;">&ndash; and most of that is two names. Borrower-credit shop <strong>Wildcat</strong> (~$150M outstanding) and <strong>Liquity V2</strong> (~$74M) are the bulk of the field. <strong>Fira</strong> looks like the leader on a ~$425M headline &ndash; until you net out the collateral it loops through itself and that number collapses to <strong>~$5M</strong> of real on-chain value. The metric was doing the marketing. <strong>Notional</strong> once topped ~$843M and still wound down after the Nov 2025 Balancer hack; scale was never what kept anyone alive. The most-hyped name, <strong>Morpho Midnight</strong>, finally shipped in July and sits at <strong>~$1.9M</strong>. And the institutional RWA tier next door is still <strong>~50&times;</strong> bigger than all of this combined.</p>
+          <span class="battle-label">Combined field size · net TVL + Wildcat credit · 18 Dec 2026</span><br>
+          <span class="battle-figure"><span class="num">~$437M</span></span>
+          <p class="then-now"><b>~$352M</b> on 1 Jan · <b>~$331M</b> on 21 Jun · <b>~$437M</b> on 18 Dec</p>
+          <p>&ndash; and all of the net growth is one protocol. Strip out <strong>Morpho Midnight</strong> and the other ten, taken together, shrank by a third in 2026, from ~$352M to ~$235M. <strong>Midnight</strong> and <strong>Wildcat</strong> together are 76% of the field.</p>
+          <p><strong>Fira</strong> still looks like the leader on a ~$408M loan book &ndash; until you see that nearly all of it is one market in which the Usual DAO, which owns Fira, is the only lender, at 0%. Its netted TVL is <strong>~$37M</strong>. The metric was doing the marketing.</p>
+          <p><strong>Notional</strong> peaked near $976M in 2021 and still wound down after the Nov 2025 Balancer hack; scale was never what kept anyone alive. And the tokenized-Treasury tier next door is still <strong>~33&times;</strong> bigger than all of this combined.</p>
         </div>
       </div>
     </div>
 
     <div class="cover-meta">
-      <div class="col"><h4>Author</h4><p><a href="https://www.linkedin.com/in/mishablank/" target="_blank" rel="noopener" style="color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--accent);">Mike Blank</a></p></div>
-      <div class="col"><h4>As of</h4><p>16 Aug 2026</p></div>
+      <div class="col"><h4>Author</h4><p><a href="https://www.linkedin.com/in/mishablank/" target="_blank" rel="noopener">Mike Blank</a></p></div>
+      <div class="col"><h4>As of</h4><p>18 Dec 2026</p></div>
       <div class="col"><h4>Sources</h4><p>DefiLlama · protocol docs</p></div>
       <div class="col"><h4>Scope</h4><p>Fixed-rate, fixed-term borrowing</p></div>
-      <div class="col"><h4>Field</h4><p>11 core · 10 live</p></div>
+      <div class="col"><h4>Field</h4><p>11 core · all live</p></div>
     </div>
   </section>
 
   <!-- ============ 02 – WHY FIXED-RATE ============ -->
-  <section class="slide">
-    <div class="top-bar" data-slide="02 / 13"><span>Why the niche exists</span></div>
-    <h2>Variable rates float.<br><em>Fixed</em> rates let you plan.</h2>
+  <section class="slide" id="why">
+    <div class="top-bar" data-slide="02 / 15"><span>Why the niche exists</span></div>
+    <h2>Variable rates float. <br><em>Fixed</em> rates let you plan.</h2>
 
     <div class="glossary-bar">
       <strong>Fixed-rate</strong> the interest cost is known at the moment you borrow, not re-priced block by block.<span class="sep">|</span><strong>Fixed-term</strong> the loan has a defined maturity date.<span class="sep">|</span>Most DeFi lending (Aave, Morpho Blue) is the opposite &ndash; <em>variable-rate, open-term</em> pools where the rate moves with utilization.
@@ -710,7 +1256,7 @@
     <div class="two-col">
       <div>
         <h4>Why borrowers want it</h4>
-        <ul style="padding-left: 18px;">
+        <ul class="plain-list">
           <li><strong>Cash-flow planning</strong> &ndash; a treasury can budget an exact interest expense.</li>
           <li><strong>Institutional mandates</strong> &ndash; many desks cannot hold open-ended floating-rate exposure.</li>
           <li><strong>Hedging</strong> &ndash; lock a cost ahead of expected rate volatility.</li>
@@ -719,81 +1265,81 @@
       </div>
       <div>
         <h4>Why it&#x2019;s still a small slice</h4>
-        <ul style="padding-left: 18px;">
+        <ul class="plain-list">
           <li><strong>Liquidity fragmentation</strong> &ndash; every maturity is its own market, so depth is split many ways.</li>
           <li><strong>Rollover risk</strong> &ndash; someone has to refinance at maturity.</li>
           <li><strong>Capital-efficiency drag</strong> &ndash; matched terms are harder to keep fully utilized than an always-on pool.</li>
         </ul>
-        <p style="font-size: 13.5px; color: var(--muted); margin-top: 12px;">The eleven protocols ahead are really eleven <em>different bets</em> on how to beat these three problems.</p>
+        <p class="note">The eleven protocols ahead are really eleven <em>different bets</em> on how to beat these three problems. A fourth shows up only once people use the thing: <strong>what it costs to leave early</strong> (page 07).</p>
       </div>
     </div>
 
-    <div class="callout" style="margin-top: 28px;">
+    <div class="callout section-gap">
       <h4>The shape of the field</h4>
-      <p>Floating rates are fine until someone has to budget &ndash; which is the whole reason fixed income exists in the first place. On-chain that corner is still small, but it bites exactly where variable rates hurt most: <strong>institutional treasuries, RWA financing, and rate hedging</strong>. The demand is obvious; the on-chain liquidity to serve it is the part still missing.</p>
+      <p>Floating rates are fine until someone has to budget &ndash; which is the whole reason fixed income exists in the first place. On-chain that corner is still small, but it bites exactly where variable rates hurt most: <strong>institutional treasuries, RWA financing, and rate hedging</strong>. For two years the demand was obvious and the on-chain liquidity was missing. In the second half of 2026 one order book finally attracted some.</p>
     </div>
 
     <div class="footer"><span>Fixed-Rate Borrowing Landscape</span><span>R3 · Internal Brief</span></div>
   </section>
 
   <!-- ============ 03 – WORKED EXAMPLE ============ -->
-  <section class="slide">
-    <div class="top-bar" data-slide="03 / 13"><span>One borrower, ten routes</span></div>
-    <h2>Borrow <em>10 ETH</em> for three months.<br>Ten ways to lock the rate.</h2>
+  <section class="slide" id="example">
+    <div class="top-bar" data-slide="03 / 15"><span>One borrower, ten routes</span></div>
+    <h2>Borrow <em>10 ETH</em> for three months. <br>Ten ways to lock the rate.</h2>
     <p class="subtitle">Same goal &ndash; a predictable cost on a 3-month loan &ndash; routed through each protocol&#x2019;s native mechanism.</p>
 
     <div class="matrix-wrap">
       <table class="defaults">
         <thead>
-          <tr><th style="width: 22%;">Protocol</th><th>How you&#x2019;d lock the 3-month rate</th></tr>
+          <tr><th>Protocol</th><th>How you&#x2019;d lock the 3-month rate</th></tr>
         </thead>
         <tbody>
-          <tr><td>Term Finance</td><td>Bid in the relevant <strong>weekly sealed-bid auction</strong>; you pay the single market-clearing rate.</td></tr>
+          <tr><td>Morpho Midnight</td><td>Take a standing <strong>offer</strong> &ndash; or quote your own &ndash; in the relevant fixed-term market. <span class="muted">Loan assets are stablecoins (USDC, USDT), so a 3-month ETH borrow still isn&#x2019;t routable here; a stablecoin loan against cbBTC or WBTC is.</span></td></tr>
+          <tr><td>IRIS</td><td>Sign a <strong>loan intent</strong> for exactly 90 days; registered solvers compete and the best signed fixed quote comes back in seconds. The loan opens on Aave or Morpho. <span class="muted">USDC or USDT against wstETH, cbBTC or WBTC &ndash; so the ETH goes in as collateral rather than coming out as the loan.</span></td></tr>
+          <tr><td>Term Finance</td><td>Bid in the relevant <strong>weekly sealed-bid auction</strong>; you pay the single market-clearing rate. <span class="muted">After the August 2026 exploit there is ~$1.8M left in the protocol, so depth is the constraint.</span></td></tr>
           <tr><td>TermMax</td><td>Mint/take <strong>FT</strong> via an AMM <strong>Range Order</strong> at the 3-month market.</td></tr>
           <tr><td>Fira</td><td>Open a position in the 3-month market; the <strong>Bond Token</strong> you mint locks the rate, and you can sell the <strong>Coupon Token</strong> for upfront yield.</td></tr>
           <tr><td>Secured Finance</td><td>Place a limit order in the 3-month <strong>order book</strong>; you mint a tokenized <strong>zero-coupon bond</strong> (&ldquo;ZC ETH&hellip;&rdquo;) at the matched rate.</td></tr>
           <tr><td>Inverse (FiRM)</td><td>Buy the required <strong>DBR</strong> at market price &ndash; that price <em>is</em> your locked rate.</td></tr>
-          <tr><td>Morpho Midnight</td><td>Take a standing <strong>offer</strong> &ndash; or quote your own &ndash; in the relevant fixed-term market. <span style="color:var(--muted);">At launch: cbBTC/USDC on Base only, so a 3-month ETH borrow isn&#x2019;t routable here yet.</span></td></tr>
           <tr><td>Exactly</td><td>Lock the rate straight from the <strong>3-month maturity pool</strong> (priced off its utilization).</td></tr>
-          <tr><td>IPOR</td><td>Keep the borrow on Aave and enter a <strong>3-month rate swap</strong> to hedge the float.</td></tr>
-          <tr><td>Iris Credit</td><td>Sign a gasless <strong>loan intent</strong>; bonded solvers compete through an off-chain RFQ, and the winner settles through an allowed variable-rate venue. <span style="color:var(--muted);">The curated testnet is live; a public mainnet route is not available yet.</span></td></tr>
+          <tr><td>IPOR</td><td>Keep the borrow on Aave and enter a <strong>3-month rate swap</strong> to hedge the float. <span class="muted">In practice a legacy route: ~$0.4M is left in the swap pools.</span></td></tr>
           <tr><td>Wildcat</td><td>Spin up a <strong>custom market</strong> with a 3-month term and whitelist the lenders.</td></tr>
         </tbody>
       </table>
     </div>
 
-    <div class="callout" style="margin-top: 24px;">
-      <p style="margin:0;"><strong>The tell:</strong> notice how differently each one discovers the rate &ndash; an auction, a bond price, an order book, a two-sided offer, a token you hold, a pool&#x2019;s utilization, a swap, competing solver quotes, or simply whatever the borrower decrees. That mechanism is the whole story, and it&#x2019;s the spine of the matrix on the next page.</p>
+    <div class="callout section-gap-sm">
+      <p><strong>The tell:</strong> notice how differently each one discovers the rate &ndash; a two-sided offer, competing solver quotes, an auction, a bond price, an order book, a token you hold, a pool&#x2019;s utilization, a swap, or simply whatever the borrower decrees. That mechanism is the whole story, and it&#x2019;s the spine of the matrix on page 06.</p>
     </div>
 
     <div class="footer"><span>Worked example</span><span>3-month, 10 ETH</span></div>
   </section>
 
   <!-- ============ 04 – CROSS-CUTTING ============ -->
-  <section class="slide">
-    <div class="top-bar" data-slide="04 / 13"><span>How to read the field</span></div>
+  <section class="slide" id="lenses">
+    <div class="top-bar" data-slide="04 / 15"><span>How to read the field</span></div>
     <h2>Eleven protocols, sliced <em>six ways</em>.</h2>
 
-    <div class="obs-grid" style="margin-top: 16px;">
+    <div class="obs-grid">
       <div class="obs">
         <div class="obs-num">01</div>
         <h3>How is the rate discovered?</h3>
         <ul>
+          <li><strong>Offer book</strong> &ndash; Morpho Midnight (participants quote both sides)</li>
+          <li><strong>Solver RFQ</strong> &ndash; IRIS (registered solvers compete per request)</li>
           <li><strong>Auction</strong> &ndash; Term (periodic, single fair price)</li>
           <li><strong>Bond price</strong> &ndash; TermMax (AMM) · Fira (supply/demand)</li>
           <li><strong>Order book</strong> &ndash; Secured Finance (CLOB + Itayose)</li>
-          <li><strong>Offer book</strong> &ndash; Morpho Midnight (participants quote both sides)</li>
-          <li><strong>Solver RFQ</strong> &ndash; Iris Credit (bonded solvers compete per intent)</li>
           <li><strong>Token you hold</strong> &ndash; Inverse DBR · <strong>Pool utilization</strong> &ndash; Exactly</li>
-          <li><strong>Swap overlay</strong> &ndash; IPOR · <strong>Borrower decree</strong> &ndash; Wildcat</li>
+          <li><strong>Swap overlay</strong> &ndash; IPOR · <strong>Borrower decree</strong> &ndash; Wildcat, Liquity V2</li>
         </ul>
       </div>
       <div class="obs">
         <div class="obs-num">02</div>
         <h3>Collateral model</h3>
         <ul>
-          <li><strong>Overcollateralized crypto</strong> &ndash; Term, TermMax, Fira, Secured Finance, Inverse, Exactly</li>
-          <li><strong>Venue collateral + solver bond</strong> &ndash; Iris Credit (the venue lends; the bond guarantees the fixed quote)</li>
+          <li><strong>Overcollateralized crypto</strong> &ndash; Midnight, Term, TermMax, Fira, Secured Finance, Inverse, Exactly, Liquity V2</li>
+          <li><strong>Venue collateral + solver bond</strong> &ndash; IRIS (the venue lends; the solver bond covers negative carry and guarantees the fixed quote)</li>
           <li><strong>Undercollateralized / permissioned</strong> &ndash; Wildcat, Maple</li>
           <li>This split, more than mechanism, decides who can actually use a protocol.</li>
         </ul>
@@ -803,43 +1349,140 @@
         <h3>Capital efficiency &amp; leverage</h3>
         <ul>
           <li><strong>TermMax</strong> offers one-click leverage / looping inside the fixed-rate frame.</li>
-          <li>The former leverage leader, <strong>Notional</strong>, is gone &ndash; its ~$843M evaporated when it wound down after the Balancer hack.</li>
+          <li><strong>IRIS</strong> sidesteps the question: no capital sits idle in a maturity pool, because there is no pool.</li>
+          <li>The former leverage leader, <strong>Notional</strong>, is gone &ndash; it peaked near $976M in 2021 and its last version held about $6M when it wound down after the Balancer hack.</li>
         </ul>
       </div>
       <div class="obs">
         <div class="obs-num">04</div>
         <h3>Flexibility vs. predictability</h3>
         <ul>
-          <li>Most offer <strong>true fixed terms</strong>.</li>
+          <li>Most offer <strong>true fixed terms</strong> on a maturity calendar. <strong>IRIS</strong> quotes any number of days.</li>
           <li><strong>Inverse&#x2019;s DBR</strong> trades a fixed end-date for rate certainty + duration flexibility.</li>
           <li><strong>IPOR</strong> adds predictability on top of an existing Aave borrow.</li>
-          <li><strong>Iris Credit</strong> lets the winning solver refinance across allowed venues while the borrower keeps the quoted fixed repayment.</li>
+          <li>The price of a fixed term is the exit: leave early and you may still owe the whole term&#x2019;s interest (page 07).</li>
         </ul>
       </div>
       <div class="obs">
         <div class="obs-num">05</div>
         <h3>Maturity &amp; scale</h3>
         <ul>
-          <li>Oldest: <strong>Inverse</strong> (~2020). Newest live: <strong>Morpho Midnight</strong> (21 Jul 2026, ~$1.9M). <strong>Iris Credit</strong> is newer still, with a curated testnet live since 11 Aug 2026 but no public mainnet TVL.</li>
-          <li>By net TVL, <strong>Wildcat</strong> (~$150M) leads, <strong>Liquity V2</strong> (~$74M) is next; most others &ndash; Fira included &ndash; are sub-$75M.</li>
-          <li>Battle-tested through an exploit: <strong>Exactly</strong> (and Inverse, twice). <strong>Notional</strong>, by contrast, did not survive the Balancer hack.</li>
+          <li>Oldest: <strong>Inverse</strong> (~2020). Newest: <strong>IRIS</strong> (mainnet 10 Nov 2026), then <strong>Morpho Midnight</strong> (21 Jul 2026).</li>
+          <li>By net TVL, <strong>Midnight</strong> (~$202M) leads and <strong>Wildcat</strong> (~$129M outstanding) is next; nobody else is above $45M.</li>
+          <li>Hit by an exploit and still operating: <strong>Exactly</strong> (2023), <strong>Inverse</strong> (2022, twice) and, in 2026, <strong>Term</strong> ($8.5M) and <strong>Secured Finance</strong> (~$0.1M). <strong>Notional</strong> did not survive the Balancer hack.</li>
         </ul>
       </div>
       <div class="obs">
         <div class="obs-num">06</div>
         <h3>For an institutional / RWA lens</h3>
         <ul>
-          <li>The real balance sheets sit one tier up: <strong>Maple</strong> (~$2.1B credit), <strong>Centrifuge</strong> (~$1.6B tranched funds) and a <strong>~$15B</strong> tokenized-Treasury market &ndash; far bigger than the DeFi-native primitives.</li>
-          <li>Among the natives, permissioned <strong>Wildcat</strong> maps closest to real financing. <strong>Iris Credit</strong> is explicitly courting structured borrowers and desks, but its solver-bond model is still only being exercised on a curated testnet.</li>
+          <li>The real balance sheets sit one tier up: <strong>Maple</strong> (~$1.6B credit) and a <strong>~$14.5B</strong> tokenized-Treasury market &ndash; far bigger than the DeFi-native primitives.</li>
+          <li>Among the natives, permissioned <strong>Wildcat</strong> maps closest to real financing, and <strong>Midnight</strong> inherits Morpho&#x2019;s distribution &ndash; Coinbase&#x2019;s crypto-backed loans already run on Morpho.</li>
+          <li><strong>IRIS</strong> is explicitly courting structured borrowers and desks; its solver-bond model is live but has no published volume yet.</li>
         </ul>
       </div>
     </div>
     <div class="footer"><span>Cross-cutting observations</span><span>The decision lenses</span></div>
   </section>
 
-  <!-- ============ 05 – MATRIX ============ -->
-  <section class="slide">
-    <div class="top-bar" data-slide="05 / 13"><span>Side by side</span></div>
+  <!-- ============ 05 – WHAT MOVED IN 2026 ============ -->
+  <section class="slide" id="moved">
+    <div class="top-bar" data-slide="05 / 15"><span>What moved in 2026</span></div>
+    <h2>One protocol added $200M. <br><em>The rest, together, lost a third</em>.</h2>
+    <p class="subtitle">Nine trajectories, 1 January to 18 December 2026, from DefiLlama&#x2019;s daily series. Each panel is drawn to its own peak, so read the shape first and the dollar figures second &ndash; the cover chart is the one that compares sizes.</p>
+
+    <figure class="figure section-gap-sm">
+      <div class="spark-grid">
+
+        <div class="spark-card is-key">
+          <div class="spark-head"><span class="s-name"><a href="#midnight">Morpho Midnight</a></span><span class="s-now">$202M</span></div>
+          <div class="spark-plot">
+            <svg viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true" focusable="false" data-series="midnight"><path class="s-area" d="M172.6 56.8 L233.3 55.9 L249.6 54.5 L251.3 53.3 L252.1 47.6 L253 30 L255.6 30.1 L259 26.7 L262.4 25.8 L263.2 18.5 L264.1 19.3 L265.8 17.7 L266.7 18.9 L267.5 17.3 L269.2 17.5 L270.1 9.1 L271.8 11.6 L273.5 3.1 L276.9 6.4 L278.6 3.3 L279.5 3.7 L280.3 9.3 L282.1 7.8 L283.8 11.9 L287.2 12.1 L288.9 16.5 L293.2 5.4 L294 10.2 L296.6 8.8 L298.3 11.9 L300 9.3 L300 60 L172.6 60 Z"/><path class="s-line" vector-effect="non-scaling-stroke" d="M172.6 56.8 L233.3 55.9 L249.6 54.5 L251.3 53.3 L252.1 47.6 L253 30 L255.6 30.1 L259 26.7 L262.4 25.8 L263.2 18.5 L264.1 19.3 L265.8 17.7 L266.7 18.9 L267.5 17.3 L269.2 17.5 L270.1 9.1 L271.8 11.6 L273.5 3.1 L276.9 6.4 L278.6 3.3 L279.5 3.7 L280.3 9.3 L282.1 7.8 L283.8 11.9 L287.2 12.1 L288.9 16.5 L293.2 5.4 L294 10.2 L296.6 8.8 L298.3 11.9 L300 9.3"/></svg>
+            <span class="s-mark flip" style="--x: 57.26"><span>launch 21 Jul</span></span>
+          </div>
+          <div class="spark-foot"><span>21 Jul <b>$0</b> &rarr; 18 Dec <b>$202M</b></span><span>peak $229M, 18 Nov</span></div>
+        </div>
+
+        <div class="spark-card">
+          <div class="spark-head"><span class="s-name"><a href="#overlay">Wildcat</a></span><span class="s-now">$129M</span></div>
+          <div class="spark-plot">
+            <svg viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true" focusable="false" data-series="wildcat"><path class="s-area" d="M0 30 L4.3 27.8 L8.5 22.9 L17.1 22.3 L22.2 20.5 L30.8 21.3 L32.5 29.5 L33.3 25.9 L39.3 24.7 L41.9 21.7 L51.3 20.1 L57.3 17.7 L58.1 12.1 L61.5 8.8 L63.2 9.6 L67.5 4.3 L72.6 4.2 L76.1 5.7 L79.5 3.8 L83.8 4.4 L88 3 L88.9 4.9 L92.3 4.1 L94 7.6 L96.6 8.4 L100.9 6.8 L105.1 7.7 L109.4 3.6 L113.7 4.8 L121.4 3.8 L123.9 4.3 L124.8 6.1 L129.9 5 L132.5 7.8 L137.6 8.5 L139.3 10.4 L141.9 9.2 L147.9 10.1 L149.6 11.6 L155.6 10.3 L156.4 7.8 L162.4 8.5 L163.2 11 L170.1 11 L173.5 9.7 L184.6 12.3 L195.7 12.2 L199.1 10.5 L206.8 11.8 L208.5 10.4 L217.1 9.1 L222.2 10.3 L223.1 9.1 L230.8 9 L232.5 10.3 L236.8 9.1 L241 10.3 L250.4 8.6 L254.7 11.9 L255.6 8.8 L259 8.9 L259.8 18.8 L262.4 16.6 L269.2 16.4 L276.1 19.4 L282.9 20 L283.8 21.7 L287.2 20 L289.7 24.7 L300 23.2 L300 60 L0 60 Z"/><path class="s-line" vector-effect="non-scaling-stroke" d="M0 30 L4.3 27.8 L8.5 22.9 L17.1 22.3 L22.2 20.5 L30.8 21.3 L32.5 29.5 L33.3 25.9 L39.3 24.7 L41.9 21.7 L51.3 20.1 L57.3 17.7 L58.1 12.1 L61.5 8.8 L63.2 9.6 L67.5 4.3 L72.6 4.2 L76.1 5.7 L79.5 3.8 L83.8 4.4 L88 3 L88.9 4.9 L92.3 4.1 L94 7.6 L96.6 8.4 L100.9 6.8 L105.1 7.7 L109.4 3.6 L113.7 4.8 L121.4 3.8 L123.9 4.3 L124.8 6.1 L129.9 5 L132.5 7.8 L137.6 8.5 L139.3 10.4 L141.9 9.2 L147.9 10.1 L149.6 11.6 L155.6 10.3 L156.4 7.8 L162.4 8.5 L163.2 11 L170.1 11 L173.5 9.7 L184.6 12.3 L195.7 12.2 L199.1 10.5 L206.8 11.8 L208.5 10.4 L217.1 9.1 L222.2 10.3 L223.1 9.1 L230.8 9 L232.5 10.3 L236.8 9.1 L241 10.3 L250.4 8.6 L254.7 11.9 L255.6 8.8 L259 8.9 L259.8 18.8 L262.4 16.6 L269.2 16.4 L276.1 19.4 L282.9 20 L283.8 21.7 L287.2 20 L289.7 24.7 L300 23.2"/></svg>
+          </div>
+          <div class="spark-foot"><span>1 Jan <b>$103M</b> &rarr; 18 Dec <b>$129M</b> · &uarr;25%</span><span>peak $206M, 14 Apr</span></div>
+        </div>
+
+        <div class="spark-card">
+          <div class="spark-head"><span class="s-name"><a href="#overlay">Liquity V2</a></span><span class="s-now">$42M</span></div>
+          <div class="spark-plot">
+            <svg viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true" focusable="false" data-series="liquity"><path class="s-area" d="M0 8.5 L5.1 3.4 L6 5.9 L8.5 7 L10.3 6.7 L11.1 3.2 L14.5 3.4 L17.1 9.1 L17.9 8.2 L18.8 9 L21.4 14.5 L23.1 11.2 L23.9 11.5 L27.4 21.7 L28.2 20.1 L30.8 27.2 L31.6 22.6 L34.2 21.4 L35.9 23.6 L38.5 21.8 L39.3 23.8 L44.4 24.4 L47 26.3 L47.9 22.6 L49.6 24.5 L51.3 24.2 L52.1 22.7 L53 23.5 L53.8 20.8 L55.6 24 L57.3 24.6 L62.4 21.9 L64.1 17.4 L69.2 22.8 L71.8 20.9 L73.5 23.7 L75.2 23.5 L77.8 20.7 L78.6 22.1 L80.3 22 L82.1 21.1 L82.9 18.3 L84.6 18.8 L86.3 17 L87.2 18.6 L88 15.4 L90.6 15.7 L91.5 14.2 L93.2 19.9 L95.7 14.8 L98.3 15.7 L99.1 14.4 L102.6 16.4 L106.8 14.2 L108.5 15.3 L111.1 14.1 L114.5 15 L115.4 25.9 L117.1 26.9 L120.5 25.4 L129.9 26.6 L130.8 29 L134.2 31.2 L135 29.2 L137.6 30.3 L141.9 27.2 L147.9 28.4 L150.4 31.6 L153.8 30.6 L154.7 31.5 L157.3 28.4 L159.8 27.7 L162.4 29.6 L165.8 29.3 L167.5 26.7 L169.2 28.1 L172.6 26.4 L176.9 27.1 L178.6 29.3 L182.1 30.2 L188 29.1 L196.6 29.6 L199.1 22.4 L200.9 23.5 L201.7 20.9 L202.6 22.4 L204.3 20.7 L209.4 23.1 L210.3 20.6 L222.2 19.8 L223.1 17.3 L225.6 16.1 L232.5 16.7 L236.8 15.2 L238.5 15.6 L240.2 19.4 L242.7 18.5 L243.6 20.2 L244.4 19 L245.3 20.3 L249.6 20.5 L251.3 19.3 L253.8 21.3 L257.3 21.3 L258.1 24.4 L262.4 23.4 L263.2 21.1 L264.1 23.7 L265.8 23.5 L268.4 26.2 L270.1 26.3 L271.8 30.5 L274.4 30.5 L275.2 32.5 L276.1 32.1 L276.9 35 L278.6 33.7 L287.2 34.6 L288.9 41.1 L291.5 39.9 L299.1 41.6 L300 40.8 L300 60 L0 60 Z"/><path class="s-line" vector-effect="non-scaling-stroke" d="M0 8.5 L5.1 3.4 L6 5.9 L8.5 7 L10.3 6.7 L11.1 3.2 L14.5 3.4 L17.1 9.1 L17.9 8.2 L18.8 9 L21.4 14.5 L23.1 11.2 L23.9 11.5 L27.4 21.7 L28.2 20.1 L30.8 27.2 L31.6 22.6 L34.2 21.4 L35.9 23.6 L38.5 21.8 L39.3 23.8 L44.4 24.4 L47 26.3 L47.9 22.6 L49.6 24.5 L51.3 24.2 L52.1 22.7 L53 23.5 L53.8 20.8 L55.6 24 L57.3 24.6 L62.4 21.9 L64.1 17.4 L69.2 22.8 L71.8 20.9 L73.5 23.7 L75.2 23.5 L77.8 20.7 L78.6 22.1 L80.3 22 L82.1 21.1 L82.9 18.3 L84.6 18.8 L86.3 17 L87.2 18.6 L88 15.4 L90.6 15.7 L91.5 14.2 L93.2 19.9 L95.7 14.8 L98.3 15.7 L99.1 14.4 L102.6 16.4 L106.8 14.2 L108.5 15.3 L111.1 14.1 L114.5 15 L115.4 25.9 L117.1 26.9 L120.5 25.4 L129.9 26.6 L130.8 29 L134.2 31.2 L135 29.2 L137.6 30.3 L141.9 27.2 L147.9 28.4 L150.4 31.6 L153.8 30.6 L154.7 31.5 L157.3 28.4 L159.8 27.7 L162.4 29.6 L165.8 29.3 L167.5 26.7 L169.2 28.1 L172.6 26.4 L176.9 27.1 L178.6 29.3 L182.1 30.2 L188 29.1 L196.6 29.6 L199.1 22.4 L200.9 23.5 L201.7 20.9 L202.6 22.4 L204.3 20.7 L209.4 23.1 L210.3 20.6 L222.2 19.8 L223.1 17.3 L225.6 16.1 L232.5 16.7 L236.8 15.2 L238.5 15.6 L240.2 19.4 L242.7 18.5 L243.6 20.2 L244.4 19 L245.3 20.3 L249.6 20.5 L251.3 19.3 L253.8 21.3 L257.3 21.3 L258.1 24.4 L262.4 23.4 L263.2 21.1 L264.1 23.7 L265.8 23.5 L268.4 26.2 L270.1 26.3 L271.8 30.5 L274.4 30.5 L275.2 32.5 L276.1 32.1 L276.9 35 L278.6 33.7 L287.2 34.6 L288.9 41.1 L291.5 39.9 L299.1 41.6 L300 40.8"/></svg>
+          </div>
+          <div class="spark-foot"><span>1 Jan <b>$127M</b> &rarr; 18 Dec <b>$42M</b> · &darr;67%</span><span>peak $141M, 15 Jan</span></div>
+        </div>
+
+        <div class="spark-card">
+          <div class="spark-head"><span class="s-name"><a href="#bonds">Fira</a></span><span class="s-now">$37M</span></div>
+          <div class="spark-plot">
+            <svg viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true" focusable="false" data-series="fira"><path class="s-area" d="M0 57 L12.8 57 L13.7 55.8 L14.5 57 L17.1 57 L18.8 19.2 L21.4 28.5 L22.2 52.8 L23.1 22.8 L24.8 23.9 L27.4 41.5 L29.9 48.7 L30.8 27.9 L32.5 31.7 L35 31.7 L37.6 35 L38.5 47.7 L41 48.8 L41.9 54.5 L42.7 54.5 L43.6 32.6 L47 32.6 L48.7 36.2 L53.8 37.5 L69.2 38.5 L70.1 43.3 L71.8 43.3 L73.5 55.9 L75.2 55.9 L76.1 35.1 L77.8 35.4 L78.6 39.6 L88.9 39.7 L94.9 41.2 L102.6 40.1 L103.4 42.7 L116.2 41.7 L117.1 44.3 L119.7 43.1 L133.3 45.3 L141 44.9 L141.9 47.5 L149.6 49 L166.7 48 L167.5 53.8 L169.2 56.1 L170.1 33.4 L175.2 34 L176.9 32.6 L184.6 35.1 L185.5 33.1 L189.7 33.7 L190.6 32.8 L191.5 42.5 L203.4 42.9 L204.3 44.3 L207.7 43.8 L209.4 46 L223.1 43 L224.8 43 L228.2 46.1 L232.5 46.9 L241.9 46.5 L245.3 45.5 L247 43.7 L248.7 43.6 L249.6 46.2 L252.1 46.1 L253.8 45 L254.7 42.2 L260.7 40.7 L263.2 36.5 L265.8 27.9 L272.6 27.5 L276.9 25.4 L285.5 25.7 L288.9 18.1 L289.7 7.3 L297.4 6.4 L298.3 3 L300 3 L300 60 L0 60 Z"/><path class="s-line" vector-effect="non-scaling-stroke" d="M0 57 L12.8 57 L13.7 55.8 L14.5 57 L17.1 57 L18.8 19.2 L21.4 28.5 L22.2 52.8 L23.1 22.8 L24.8 23.9 L27.4 41.5 L29.9 48.7 L30.8 27.9 L32.5 31.7 L35 31.7 L37.6 35 L38.5 47.7 L41 48.8 L41.9 54.5 L42.7 54.5 L43.6 32.6 L47 32.6 L48.7 36.2 L53.8 37.5 L69.2 38.5 L70.1 43.3 L71.8 43.3 L73.5 55.9 L75.2 55.9 L76.1 35.1 L77.8 35.4 L78.6 39.6 L88.9 39.7 L94.9 41.2 L102.6 40.1 L103.4 42.7 L116.2 41.7 L117.1 44.3 L119.7 43.1 L133.3 45.3 L141 44.9 L141.9 47.5 L149.6 49 L166.7 48 L167.5 53.8 L169.2 56.1 L170.1 33.4 L175.2 34 L176.9 32.6 L184.6 35.1 L185.5 33.1 L189.7 33.7 L190.6 32.8 L191.5 42.5 L203.4 42.9 L204.3 44.3 L207.7 43.8 L209.4 46 L223.1 43 L224.8 43 L228.2 46.1 L232.5 46.9 L241.9 46.5 L245.3 45.5 L247 43.7 L248.7 43.6 L249.6 46.2 L252.1 46.1 L253.8 45 L254.7 42.2 L260.7 40.7 L263.2 36.5 L265.8 27.9 L272.6 27.5 L276.9 25.4 L285.5 25.7 L288.9 18.1 L289.7 7.3 L297.4 6.4 L298.3 3 L300 3"/></svg>
+          </div>
+          <div class="spark-foot"><span>1 Jan <b>$0</b> &rarr; 18 Dec <b>$37M</b></span><span>at its high</span></div>
+        </div>
+
+        <div class="spark-card">
+          <div class="spark-head"><span class="s-name"><a href="#rights">Inverse · FiRM</a></span><span class="s-now">$14M</span></div>
+          <div class="spark-plot">
+            <svg viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true" focusable="false" data-series="firm"><path class="s-area" d="M0 7 L3.4 3 L9.4 4.2 L10.3 5.5 L13.7 4.6 L17.1 6.2 L23.9 6.6 L25.6 8.2 L27.4 16.7 L29.9 19 L30.8 26.8 L32.5 22.5 L35.9 24.4 L38.5 21.4 L45.3 22.2 L47 24.6 L47.9 23.3 L51.3 26.4 L52.1 34 L60.7 34.3 L62.4 37.2 L64.1 36.1 L67.5 36.8 L69.2 39.6 L73.5 40.9 L91.5 39.7 L98.3 40.9 L112 39.1 L135.9 41.7 L137.6 43 L141.9 41.8 L147 42.2 L150.4 43.9 L173.5 43.2 L189.7 41.9 L196.6 39.5 L200.9 36 L209.4 37.6 L211.1 35.7 L221.4 36.1 L236.8 32.6 L240.2 32.9 L241 34.1 L257.3 32.4 L261.5 32.6 L270.1 35.5 L274.4 43.1 L300 46.6 L300 60 L0 60 Z"/><path class="s-line" vector-effect="non-scaling-stroke" d="M0 7 L3.4 3 L9.4 4.2 L10.3 5.5 L13.7 4.6 L17.1 6.2 L23.9 6.6 L25.6 8.2 L27.4 16.7 L29.9 19 L30.8 26.8 L32.5 22.5 L35.9 24.4 L38.5 21.4 L45.3 22.2 L47 24.6 L47.9 23.3 L51.3 26.4 L52.1 34 L60.7 34.3 L62.4 37.2 L64.1 36.1 L67.5 36.8 L69.2 39.6 L73.5 40.9 L91.5 39.7 L98.3 40.9 L112 39.1 L135.9 41.7 L137.6 43 L141.9 41.8 L147 42.2 L150.4 43.9 L173.5 43.2 L189.7 41.9 L196.6 39.5 L200.9 36 L209.4 37.6 L211.1 35.7 L221.4 36.1 L236.8 32.6 L240.2 32.9 L241 34.1 L257.3 32.4 L261.5 32.6 L270.1 35.5 L274.4 43.1 L300 46.6"/></svg>
+          </div>
+          <div class="spark-foot"><span>1 Jan <b>$69M</b> &rarr; 18 Dec <b>$14M</b> · &darr;79%</span><span>peak $74M, 5 Jan</span></div>
+        </div>
+
+        <div class="spark-card">
+          <div class="spark-head"><span class="s-name"><a href="#rights">Exactly</a></span><span class="s-now">$9.6M</span></div>
+          <div class="spark-plot">
+            <svg viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true" focusable="false" data-series="exactly"><path class="s-area" d="M0 41.4 L6 40.5 L9.4 42.1 L12 40.6 L17.1 42.1 L23.9 41.5 L30.8 44.7 L46.2 45.7 L82.9 44.8 L93.2 45.9 L95.7 44.9 L112.8 46.1 L114.5 43.4 L123.9 44.6 L137.6 43 L141.9 41.3 L153 41.4 L157.3 39.3 L177.8 37.4 L184.6 34.8 L194 33.8 L196.6 32.7 L199.1 24.2 L200.9 23.1 L209.4 20.9 L210.3 18.9 L213.7 19.4 L218.8 17.8 L219.7 16.2 L220.5 18.4 L222.2 17.4 L223.1 14.6 L224.8 14.4 L226.5 10.1 L227.4 11.8 L229.1 9.8 L238.5 5 L240.2 7.2 L242.7 5.2 L243.6 7.6 L244.4 5.6 L245.3 6.5 L249.6 5.6 L251.3 4 L252.1 5.9 L257.3 4.6 L258.1 7.8 L259 6.2 L261.5 5.8 L263.2 3 L264.1 6.3 L265.8 6.5 L270.9 11.1 L271.8 13.3 L274.4 11.2 L276.1 11.5 L276.9 13.4 L279.5 12.4 L283.8 13.9 L286.3 12.9 L288.9 19.6 L293.2 16 L298.3 18.3 L300 17.1 L300 60 L0 60 Z"/><path class="s-line" vector-effect="non-scaling-stroke" d="M0 41.4 L6 40.5 L9.4 42.1 L12 40.6 L17.1 42.1 L23.9 41.5 L30.8 44.7 L46.2 45.7 L82.9 44.8 L93.2 45.9 L95.7 44.9 L112.8 46.1 L114.5 43.4 L123.9 44.6 L137.6 43 L141.9 41.3 L153 41.4 L157.3 39.3 L177.8 37.4 L184.6 34.8 L194 33.8 L196.6 32.7 L199.1 24.2 L200.9 23.1 L209.4 20.9 L210.3 18.9 L213.7 19.4 L218.8 17.8 L219.7 16.2 L220.5 18.4 L222.2 17.4 L223.1 14.6 L224.8 14.4 L226.5 10.1 L227.4 11.8 L229.1 9.8 L238.5 5 L240.2 7.2 L242.7 5.2 L243.6 7.6 L244.4 5.6 L245.3 6.5 L249.6 5.6 L251.3 4 L252.1 5.9 L257.3 4.6 L258.1 7.8 L259 6.2 L261.5 5.8 L263.2 3 L264.1 6.3 L265.8 6.5 L270.9 11.1 L271.8 13.3 L274.4 11.2 L276.1 11.5 L276.9 13.4 L279.5 12.4 L283.8 13.9 L286.3 12.9 L288.9 19.6 L293.2 16 L298.3 18.3 L300 17.1"/></svg>
+          </div>
+          <div class="spark-foot"><span>1 Jan <b>$3.8M</b> &rarr; 18 Dec <b>$9.6M</b> · &uarr;156%</span><span>peak $13M, 5 Nov</span></div>
+        </div>
+
+        <div class="spark-card">
+          <div class="spark-head"><span class="s-name"><a href="#term">Term Finance</a></span><span class="s-now">$1.8M</span></div>
+          <div class="spark-plot">
+            <svg viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true" focusable="false" data-series="term"><path class="s-area" d="M0 4.7 L1.7 3.4 L2.6 5.7 L4.3 4.9 L6.8 14.2 L7.7 14.3 L8.5 9.2 L12 7.6 L12.8 12 L16.2 12.8 L17.1 14.1 L21.4 14.7 L23.9 13.7 L27.4 19.3 L29.1 18.6 L30.8 21.9 L31.6 19.8 L35.9 20.7 L36.8 26.6 L38.5 21.4 L46.2 23 L47.9 21.8 L54.7 21.3 L59 21.9 L59.8 24 L61.5 23.6 L64.1 19.7 L69.2 21.7 L71.8 20.1 L73.5 22.4 L82.9 19.5 L83.8 22.6 L86.3 21.7 L87.2 22.5 L88 19.2 L91.5 19 L94.9 21 L96.6 27 L100.9 27.2 L101.7 39.5 L102.6 39.7 L105.1 39.7 L107.7 27.2 L118.8 28.5 L129.1 27.5 L134.2 30.4 L142.7 29 L144.4 31.5 L145.3 29.9 L147.9 30.2 L149.6 30.8 L150.4 37.3 L153 31.9 L157.3 30.2 L165.8 29.8 L167.5 28.7 L177.8 28.9 L178.6 18.2 L181.2 13.8 L189.7 14.7 L192.3 11.1 L196.6 10.6 L199.1 3 L200 4.1 L200.9 43 L217.1 46 L293.2 46.5 L297.4 53.4 L300 53.4 L300 60 L0 60 Z"/><path class="s-line" vector-effect="non-scaling-stroke" d="M0 4.7 L1.7 3.4 L2.6 5.7 L4.3 4.9 L6.8 14.2 L7.7 14.3 L8.5 9.2 L12 7.6 L12.8 12 L16.2 12.8 L17.1 14.1 L21.4 14.7 L23.9 13.7 L27.4 19.3 L29.1 18.6 L30.8 21.9 L31.6 19.8 L35.9 20.7 L36.8 26.6 L38.5 21.4 L46.2 23 L47.9 21.8 L54.7 21.3 L59 21.9 L59.8 24 L61.5 23.6 L64.1 19.7 L69.2 21.7 L71.8 20.1 L73.5 22.4 L82.9 19.5 L83.8 22.6 L86.3 21.7 L87.2 22.5 L88 19.2 L91.5 19 L94.9 21 L96.6 27 L100.9 27.2 L101.7 39.5 L102.6 39.7 L105.1 39.7 L107.7 27.2 L118.8 28.5 L129.1 27.5 L134.2 30.4 L142.7 29 L144.4 31.5 L145.3 29.9 L147.9 30.2 L149.6 30.8 L150.4 37.3 L153 31.9 L157.3 30.2 L165.8 29.8 L167.5 28.7 L177.8 28.9 L178.6 18.2 L181.2 13.8 L189.7 14.7 L192.3 11.1 L196.6 10.6 L199.1 3 L200 4.1 L200.9 43 L217.1 46 L293.2 46.5 L297.4 53.4 L300 53.4"/></svg>
+            <span class="s-mark" style="--x: 66.67"><span>exploit 23 Aug</span></span>
+          </div>
+          <div class="spark-foot"><span>1 Jan <b>$26M</b> &rarr; 18 Dec <b>$1.8M</b> · &darr;93%</span><span>peak $26M, 22 Aug</span></div>
+        </div>
+
+        <div class="spark-card">
+          <div class="spark-head"><span class="s-name"><a href="#bonds">Secured Finance</a></span><span class="s-now">$0.5M</span></div>
+          <div class="spark-plot">
+            <svg viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true" focusable="false" data-series="secured"><path class="s-area" d="M0 9 L0.9 4.7 L3.4 5.3 L5.1 3 L6 5.1 L9.4 6.5 L12 3 L12.8 5.2 L14.5 4 L15.4 8.3 L17.1 10.1 L17.9 9.3 L20.5 10.2 L21.4 12.1 L22.2 11.3 L23.9 12.3 L26.5 19 L29.9 19.7 L30.8 23.5 L31.6 20.4 L36.8 21.6 L38.5 16.4 L41.9 19.3 L44.4 18.7 L47 20.7 L47.9 16.6 L51.3 19.1 L53 18.2 L53.8 12.5 L56.4 15.8 L58.1 15.4 L59 17.9 L60.7 14.1 L62.4 15.4 L64.1 12 L69.2 18 L70.1 15.8 L71.8 15.5 L74.4 20.5 L82.1 20.3 L82.9 18.6 L83.8 19.9 L85.5 19 L87.2 20.4 L91.5 15.6 L93.2 18.1 L99.1 16.9 L105.1 17.4 L108.5 13.1 L109.4 7.4 L117.1 16.9 L118.8 17 L120.5 15.4 L121.4 16.8 L125.6 14.9 L126.5 15.6 L127.4 23.9 L129.9 24.1 L130.8 27 L131.6 25.1 L134.2 30.9 L136.8 30.3 L138.5 25.1 L142.7 23.3 L148.7 24.2 L153 27.2 L154.7 27.2 L157.3 24 L161.5 25.4 L163.2 24.5 L165.8 26 L167.5 24.5 L170.9 26.2 L172.6 24.5 L175.2 26.4 L176.9 25.5 L179.5 27.7 L180.3 26.4 L185.5 26.1 L187.2 27.5 L190.6 26.8 L191.5 28.7 L195.7 28 L196.6 29.4 L199.1 21.8 L200 23.7 L200.9 23.2 L206.8 27.3 L208.5 23.6 L210.3 22.9 L212.8 31.8 L214.5 30.9 L216.2 33.1 L217.9 32.5 L218.8 26.6 L221.4 32.5 L223.1 27.5 L224.8 27.5 L226.5 23.5 L227.4 26.4 L229.9 19.9 L234.2 23.7 L235 26.8 L236.8 26.1 L237.6 21.9 L240.2 24.9 L242.7 8.9 L243.6 19.4 L244.4 17.2 L249.6 24.7 L251.3 23.7 L253 26.9 L257.3 28.2 L258.1 30 L259 28.2 L263.2 28.2 L264.1 30.1 L270.1 30.8 L272.6 35.1 L273.5 30.7 L274.4 30.7 L277.8 35.1 L279.5 32.7 L283.8 34.3 L287.2 33.9 L288.9 37.7 L291.5 31.9 L296.6 32.1 L298.3 33.7 L300 31.3 L300 60 L0 60 Z"/><path class="s-line" vector-effect="non-scaling-stroke" d="M0 9 L0.9 4.7 L3.4 5.3 L5.1 3 L6 5.1 L9.4 6.5 L12 3 L12.8 5.2 L14.5 4 L15.4 8.3 L17.1 10.1 L17.9 9.3 L20.5 10.2 L21.4 12.1 L22.2 11.3 L23.9 12.3 L26.5 19 L29.9 19.7 L30.8 23.5 L31.6 20.4 L36.8 21.6 L38.5 16.4 L41.9 19.3 L44.4 18.7 L47 20.7 L47.9 16.6 L51.3 19.1 L53 18.2 L53.8 12.5 L56.4 15.8 L58.1 15.4 L59 17.9 L60.7 14.1 L62.4 15.4 L64.1 12 L69.2 18 L70.1 15.8 L71.8 15.5 L74.4 20.5 L82.1 20.3 L82.9 18.6 L83.8 19.9 L85.5 19 L87.2 20.4 L91.5 15.6 L93.2 18.1 L99.1 16.9 L105.1 17.4 L108.5 13.1 L109.4 7.4 L117.1 16.9 L118.8 17 L120.5 15.4 L121.4 16.8 L125.6 14.9 L126.5 15.6 L127.4 23.9 L129.9 24.1 L130.8 27 L131.6 25.1 L134.2 30.9 L136.8 30.3 L138.5 25.1 L142.7 23.3 L148.7 24.2 L153 27.2 L154.7 27.2 L157.3 24 L161.5 25.4 L163.2 24.5 L165.8 26 L167.5 24.5 L170.9 26.2 L172.6 24.5 L175.2 26.4 L176.9 25.5 L179.5 27.7 L180.3 26.4 L185.5 26.1 L187.2 27.5 L190.6 26.8 L191.5 28.7 L195.7 28 L196.6 29.4 L199.1 21.8 L200 23.7 L200.9 23.2 L206.8 27.3 L208.5 23.6 L210.3 22.9 L212.8 31.8 L214.5 30.9 L216.2 33.1 L217.9 32.5 L218.8 26.6 L221.4 32.5 L223.1 27.5 L224.8 27.5 L226.5 23.5 L227.4 26.4 L229.9 19.9 L234.2 23.7 L235 26.8 L236.8 26.1 L237.6 21.9 L240.2 24.9 L242.7 8.9 L243.6 19.4 L244.4 17.2 L249.6 24.7 L251.3 23.7 L253 26.9 L257.3 28.2 L258.1 30 L259 28.2 L263.2 28.2 L264.1 30.1 L270.1 30.8 L272.6 35.1 L273.5 30.7 L274.4 30.7 L277.8 35.1 L279.5 32.7 L283.8 34.3 L287.2 33.9 L288.9 37.7 L291.5 31.9 L296.6 32.1 L298.3 33.7 L300 31.3"/></svg>
+          </div>
+          <div class="spark-foot"><span>1 Jan <b>$0.95M</b> &rarr; 18 Dec <b>$0.51M</b> · &darr;46%</span><span>peak $1.1M, 15 Jan</span></div>
+        </div>
+
+        <div class="spark-card">
+          <div class="spark-head"><span class="s-name"><a href="#bonds">TermMax</a></span><span class="s-now">$0.2M</span></div>
+          <div class="spark-plot">
+            <svg viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true" focusable="false" data-series="termmax"><path class="s-area" d="M0 26.8 L6.8 26.7 L7.7 25.2 L13.7 24.7 L16.2 23.2 L18.8 26.1 L22.2 26.3 L23.9 16.5 L29.1 17.2 L30.8 20.5 L34.2 19.6 L35.9 20.7 L37.6 17.3 L41 18.5 L41.9 17.3 L47.9 16.8 L49.6 15.1 L50.4 10.5 L53 13.8 L54.7 8.7 L55.6 10.7 L57.3 10.9 L58.1 7.1 L61.5 6.5 L65.8 8 L66.7 6.6 L68.4 6.9 L70.9 13.3 L71.8 12.3 L75.2 13.1 L88.9 10.9 L89.7 20.5 L91.5 12.7 L94 16.7 L95.7 16.8 L96.6 19.6 L97.4 18.1 L100 18.3 L100.9 16.8 L102.6 16.7 L106 19.1 L107.7 16.5 L108.5 8.6 L117.9 8.9 L118.8 6.2 L122.2 6.4 L124.8 4.9 L127.4 14.1 L130.8 14.4 L131.6 7.2 L135 6.8 L135.9 3 L138.5 3.1 L142.7 3.5 L143.6 8.8 L147.9 10 L150.4 13.5 L154.7 13.4 L155.6 14.7 L156.4 7.4 L159.8 22.4 L160.7 43.6 L162.4 8.6 L176.9 7.4 L184.6 10.9 L194 10.8 L194.9 12 L204.3 13.3 L218.8 13.2 L219.7 17.3 L251.3 19 L252.1 56 L300 56.7 L300 60 L0 60 Z"/><path class="s-line" vector-effect="non-scaling-stroke" d="M0 26.8 L6.8 26.7 L7.7 25.2 L13.7 24.7 L16.2 23.2 L18.8 26.1 L22.2 26.3 L23.9 16.5 L29.1 17.2 L30.8 20.5 L34.2 19.6 L35.9 20.7 L37.6 17.3 L41 18.5 L41.9 17.3 L47.9 16.8 L49.6 15.1 L50.4 10.5 L53 13.8 L54.7 8.7 L55.6 10.7 L57.3 10.9 L58.1 7.1 L61.5 6.5 L65.8 8 L66.7 6.6 L68.4 6.9 L70.9 13.3 L71.8 12.3 L75.2 13.1 L88.9 10.9 L89.7 20.5 L91.5 12.7 L94 16.7 L95.7 16.8 L96.6 19.6 L97.4 18.1 L100 18.3 L100.9 16.8 L102.6 16.7 L106 19.1 L107.7 16.5 L108.5 8.6 L117.9 8.9 L118.8 6.2 L122.2 6.4 L124.8 4.9 L127.4 14.1 L130.8 14.4 L131.6 7.2 L135 6.8 L135.9 3 L138.5 3.1 L142.7 3.5 L143.6 8.8 L147.9 10 L150.4 13.5 L154.7 13.4 L155.6 14.7 L156.4 7.4 L159.8 22.4 L160.7 43.6 L162.4 8.6 L176.9 7.4 L184.6 10.9 L194 10.8 L194.9 12 L204.3 13.3 L218.8 13.2 L219.7 17.3 L251.3 19 L252.1 56 L300 56.7"/></svg>
+            <span class="s-mark flip" style="--x: 83.48"><span>21&ndash;26 Oct</span></span>
+          </div>
+          <div class="spark-foot"><span>1 Jan <b>$21M</b> &rarr; 18 Dec <b>$0.2M</b> · &darr;99%</span><span>peak $38M, 9 Jun</span></div>
+        </div>
+
+      </div>
+      <figcaption>DefiLlama daily TVL, net of borrowed funds; Wildcat is credit outstanding. TVL is counted in dollars, so collateral price moves are in these lines too &ndash; the broad slide from mid-November shows up in several panels at once. TermMax is the tracked figure and looks incomplete (page 10). Not drawn: IPOR&#x2019;s legacy swap pools ($2.6M &rarr; $0.4M) and IRIS, which has published no volume.</figcaption>
+    </figure>
+
+    <div class="callout section-gap">
+      <p><strong>The read:</strong> on 1 January the field was ~$352M across eight live protocols. On 18 December it is ~$437M across eleven &ndash; and ~$202M of that arrived in the last five months through a single order book. Remove it and the rest is ~$235M, down a third: Wildcat, Fira and Exactly added ~$68M between them, while Liquity V2, FiRM, Term and TermMax lost ~$183M. Outside that one book the category shrank in 2026; <em>one design got distribution</em>.</p>
+    </div>
+
+    <div class="footer"><span>What moved in 2026</span><span>DefiLlama · 1 Jan &ndash; 18 Dec 2026</span></div>
+  </section>
+
+  <!-- ============ 06 – MATRIX ============ -->
+  <section class="slide" id="matrix">
+    <div class="top-bar" data-slide="06 / 15"><span>Side by side</span></div>
     <h2>The <em>comparison</em> matrix.</h2>
     <div class="matrix-wrap">
       <table class="matrix">
@@ -850,360 +1493,485 @@
             <th>Fixed term</th>
             <th>Rate set by</th>
             <th>Collateral / risk</th>
-            <th>Status &amp; TVL</th>
+            <th>Status &amp; size</th>
             <th>Chains</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td><span class="proto-dot" style="background:#1A1816;"></span><a href="https://morpho.org/" target="_blank">Morpho Midnight</a></td>
-            <td>Offer-based fixed-rate credit; participants quote both sides of each isolated market</td>
-            <td>Yes (fixed-maturity)</td>
-            <td>Market participants&#x2019; offers (no IRM)</td>
-            <td>Overcollateralized, isolated markets</td>
-            <td><strong>Live 21 Jul 2026</strong> · ~$1.9M</td>
-            <td>Base (cbBTC/USDC only at launch)</td>
+            <td><a href="https://morpho.org/" target="_blank" rel="noopener">Morpho Midnight</a></td>
+            <td class="wide" data-label="Core mechanism">Offer-based fixed-rate credit; participants quote both sides of each isolated market</td>
+            <td data-label="Fixed term">Yes (fixed-maturity)</td>
+            <td data-label="Rate set by">Market participants&#x2019; offers (no IRM)</td>
+            <td class="wide" data-label="Collateral / risk">Overcollateralized, isolated markets; multi-collateral since Dec 2026</td>
+            <td data-label="Status &amp; size"><span class="pill live">Live</span> since 21 Jul 2026 <span class="tvl"><strong>~$202M</strong> TVL · ~$112M loans</span></td>
+            <td data-label="Chains">Ethereum (96% of TVL), Base</td>
           </tr>
           <tr>
-            <td><span class="proto-dot" style="background:#C44A36;"></span><a href="https://www.term.finance/" target="_blank">Term Finance</a></td>
-            <td>Recurring on-chain sealed-bid auctions</td>
-            <td>Yes (weekly, up to ~1yr)</td>
-            <td>Single clearing price</td>
-            <td>Per-auction, overcollateralized</td>
-            <td>Live · ~$13M</td>
-            <td>Ethereum + BNB, Avalanche, Arbitrum, Base</td>
+            <td><a href="https://wildcat.finance/" target="_blank" rel="noopener">Wildcat</a></td>
+            <td class="wide" data-label="Core mechanism">Borrower-led custom credit markets</td>
+            <td data-label="Fixed term">Yes (borrower-set)</td>
+            <td data-label="Rate set by">Set by borrower at creation</td>
+            <td class="wide" data-label="Collateral / risk">Permissioned lenders; undercollateralized</td>
+            <td data-label="Status &amp; size"><span class="pill live">Live</span> <span class="tvl"><strong>~$129M</strong> outstanding</span></td>
+            <td data-label="Chains">Ethereum, Plasma</td>
           </tr>
           <tr>
-            <td><span class="proto-dot" style="background:#C99B6E;"></span><a href="https://ts.finance/" target="_blank">TermMax</a></td>
-            <td>Tokenized bonds (FT/XT/GT) + AMM &ldquo;Range Orders&rdquo;</td>
-            <td>Yes (maturity dates)</td>
-            <td>AMM curve pricing</td>
-            <td>Isolated positions; 1-click leverage</td>
-            <td>Live · ~$33&ndash;49M</td>
-            <td>Ethereum + 7 more (Base, BNB, Arbitrum, Berachain&hellip;)</td>
+            <td><a href="https://www.liquity.org/" target="_blank" rel="noopener">Liquity V2</a></td>
+            <td class="wide" data-label="Core mechanism">Overcollateralized BOLD borrowing; borrower sets own rate</td>
+            <td data-label="Fixed term">Open term (rate locked until changed)</td>
+            <td data-label="Rate set by">The borrower (rate sets redemption order)</td>
+            <td class="wide" data-label="Collateral / risk">Overcollateralized (ETH / LSTs) &rarr; BOLD</td>
+            <td data-label="Status &amp; size"><span class="pill live">Live</span> since 2025 <span class="tvl"><strong>~$42M</strong></span></td>
+            <td data-label="Chains">Ethereum (widely forked)</td>
           </tr>
           <tr>
-            <td><span class="proto-dot" style="background:#C44A36;"></span><a href="https://www.fira.money/" target="_blank">Fira</a></td>
-            <td>Tokenized fixed-maturity bonds (BT / CT / FiraWrapped); rate by supply &amp; demand</td>
-            <td>Yes (maturity dates)</td>
-            <td>Market supply/demand (not utilization)</td>
-            <td>Overcollateralized; isolated per-market</td>
-            <td><strong>Live (2026)</strong> · ~$5M net TVL <span style="color:var(--muted);">(large gross loan book, nets to ~$5M)</span></td>
-            <td>Ethereum</td>
+            <td><a href="https://www.fira.money/" target="_blank" rel="noopener">Fira</a></td>
+            <td class="wide" data-label="Core mechanism">Tokenized fixed-maturity bonds (BT / CT / FiraWrapped); rate by supply &amp; demand</td>
+            <td data-label="Fixed term">Yes (maturity dates)</td>
+            <td data-label="Rate set by">Market supply/demand (not utilization) &ndash; except its one big market, funded by its owner at 0%</td>
+            <td class="wide" data-label="Collateral / risk">Overcollateralized; isolated per-market</td>
+            <td data-label="Status &amp; size"><span class="pill live">Live</span> since 2026 <span class="tvl"><strong>~$37M</strong> net TVL <span class="muted">(gross loan book ~$408M)</span></span></td>
+            <td data-label="Chains">Ethereum</td>
           </tr>
           <tr>
-            <td><span class="proto-dot" style="background:#C99B6E;"></span><a href="https://secured.finance/" target="_blank">Secured Finance</a></td>
-            <td>On-chain order book (CLOB) for tokenized zero-coupon bonds; Itayose opening auction</td>
-            <td>Yes (quarterly maturities)</td>
-            <td>Order-book matching</td>
-            <td>Overcollateralized; also USDFC stablecoin</td>
-            <td>Live · ~$0.6M</td>
-            <td>Filecoin, Ethereum, Arbitrum, Polygon zkEVM, Avalanche</td>
+            <td><a href="https://www.inverse.finance/firm" target="_blank" rel="noopener">Inverse (FiRM)</a></td>
+            <td class="wide" data-label="Core mechanism">DBR &ndash; tokenized borrowing rights for DOLA</td>
+            <td data-label="Fixed term">Flexible (DBR = ~1yr units)</td>
+            <td data-label="Rate set by">DBR market price</td>
+            <td class="wide" data-label="Collateral / risk">Overcollateralized DOLA</td>
+            <td data-label="Status &amp; size"><span class="pill live">Live</span> <span class="tvl"><strong>~$14M</strong> <span class="muted">(~$69M on 1 Jan)</span></span></td>
+            <td data-label="Chains">Ethereum</td>
           </tr>
           <tr>
-            <td><span class="proto-dot" style="background:#6B6359;"></span><a href="https://www.inverse.finance/firm" target="_blank">Inverse (FiRM)</a></td>
-            <td>DBR &ndash; tokenized borrowing rights for DOLA</td>
-            <td>Flexible (DBR = ~1yr units)</td>
-            <td>DBR market price</td>
-            <td>Overcollateralized DOLA</td>
-            <td>Live · ~$20M <span style="color:var(--muted);">(not ~$60M)</span></td>
-            <td>Ethereum</td>
+            <td><a href="https://exact.ly/" target="_blank" rel="noopener">Exactly</a></td>
+            <td class="wide" data-label="Core mechanism">Fixed-rate pools + one shared variable pool</td>
+            <td data-label="Fixed term">Yes (maturity dates)</td>
+            <td data-label="Rate set by">Per-maturity utilization</td>
+            <td class="wide" data-label="Collateral / risk">Variable + fixed pool interaction</td>
+            <td data-label="Status &amp; size"><span class="pill live">Live</span> <span class="muted">post-2023 hack</span> <span class="tvl"><strong>~$9.6M</strong></span></td>
+            <td data-label="Chains">Base, Optimism</td>
           </tr>
           <tr>
-            <td><span class="proto-dot" style="background:#5A5247;"></span><a href="https://exact.ly/" target="_blank">Exactly</a></td>
-            <td>Fixed-rate pools + one shared variable pool</td>
-            <td>Yes (maturity dates)</td>
-            <td>Per-maturity utilization</td>
-            <td>Variable + fixed pool interaction</td>
-            <td>Live <span style="color:var(--muted);">(post-2023 hack)</span> · ~$3.8M</td>
-            <td>Optimism, Base</td>
+            <td><a href="https://www.term.finance/" target="_blank" rel="noopener">Term Finance</a></td>
+            <td class="wide" data-label="Core mechanism">Recurring on-chain sealed-bid auctions</td>
+            <td data-label="Fixed term">Yes (weekly, up to ~1yr)</td>
+            <td data-label="Rate set by">Single clearing price</td>
+            <td class="wide" data-label="Collateral / risk">Per-auction, overcollateralized</td>
+            <td data-label="Status &amp; size"><span class="pill live">Live</span> <span class="muted">after $8.5M exploit, Aug 2026</span> <span class="tvl"><strong>~$1.8M</strong></span></td>
+            <td data-label="Chains">Avalanche (98% of what is left), Ethereum, Plasma</td>
           </tr>
           <tr>
-            <td><span class="proto-dot" style="background:#B5AC9D;"></span><a href="https://ipor.io/" target="_blank">IPOR</a></td>
-            <td>Interest-rate swaps; now pivoting to Fusion vaults</td>
-            <td>Yes (swap durations)</td>
-            <td>AMM for interest rates</td>
-            <td>Derivative overlay on Aave / Compound</td>
-            <td>Live · IRS now legacy</td>
-            <td>Ethereum, Arbitrum</td>
+            <td><a href="https://secured.finance/" target="_blank" rel="noopener">Secured Finance</a></td>
+            <td class="wide" data-label="Core mechanism">On-chain order book (CLOB) for tokenized zero-coupon bonds; Itayose opening auction</td>
+            <td data-label="Fixed term">Yes (quarterly maturities)</td>
+            <td data-label="Rate set by">Order-book matching</td>
+            <td class="wide" data-label="Collateral / risk">Overcollateralized; also USDFC stablecoin</td>
+            <td data-label="Status &amp; size"><span class="pill live">Live</span> <span class="tvl"><strong>~$0.5M</strong></span></td>
+            <td data-label="Chains">Filecoin, Ethereum, Arbitrum</td>
           </tr>
           <tr>
-            <td><span class="proto-dot" style="background:#7A6E4F;"></span><a href="https://lens.iris.credit/posts/about-iris" target="_blank" rel="noopener">Iris Credit</a></td>
-            <td>Intent-based origination; bonded solvers fund through existing variable-rate venues and actively manage the liability</td>
-            <td>Yes (intent specifies duration)</td>
-            <td>Competitive off-chain solver RFQ, settled on-chain</td>
-            <td>Underlying venue collateral; solver bond covers negative carry</td>
-            <td><strong>Testnet live 11 Aug 2026</strong> · mainnet pending · TVL n/a</td>
-            <td>Venues and chains not yet announced</td>
+            <td><a href="https://ipor.io/" target="_blank" rel="noopener">IPOR</a></td>
+            <td class="wide" data-label="Core mechanism">Interest-rate swaps; the team has moved on to Fusion vaults</td>
+            <td data-label="Fixed term">Yes (swap durations)</td>
+            <td data-label="Rate set by">AMM for interest rates</td>
+            <td class="wide" data-label="Collateral / risk">Derivative overlay on Aave / Compound</td>
+            <td data-label="Status &amp; size"><span class="pill legacy">Legacy</span> <span class="tvl"><strong>~$0.4M</strong> in swap pools</span></td>
+            <td data-label="Chains">Ethereum, Arbitrum</td>
           </tr>
           <tr>
-            <td><span class="proto-dot" style="background:#C44A36;"></span><a href="https://wildcat.finance/" target="_blank">Wildcat</a></td>
-            <td>Borrower-led custom credit markets</td>
-            <td>Yes (borrower-set)</td>
-            <td>Set by borrower at creation</td>
-            <td>Permissioned lenders; undercollateralized</td>
-            <td>Live · ~$150M outstanding</td>
-            <td>Ethereum</td>
+            <td><a href="https://ts.finance/" target="_blank" rel="noopener">TermMax</a></td>
+            <td class="wide" data-label="Core mechanism">Tokenized bonds (FT/XT/GT) + AMM &ldquo;Range Orders&rdquo;</td>
+            <td data-label="Fixed term">Yes (maturity dates)</td>
+            <td data-label="Rate set by">AMM curve pricing</td>
+            <td class="wide" data-label="Collateral / risk">Isolated positions; 1-click leverage</td>
+            <td data-label="Status &amp; size"><span class="pill live">Live</span> <span class="tvl"><strong>~$0.2M</strong> tracked <span class="muted">(~$33M in Jun; see page 10)</span></span></td>
+            <td data-label="Chains">Ethereum + 8 more (BNB, Arbitrum, Base, Berachain&hellip;)</td>
           </tr>
           <tr>
-            <td><span class="proto-dot" style="background:#C99B6E;"></span><a href="https://www.liquity.org/" target="_blank">Liquity V2</a></td>
-            <td>Overcollateralized BOLD borrowing; borrower sets own rate</td>
-            <td>Open term (rate locked until changed)</td>
-            <td>The borrower (rate sets redemption order)</td>
-            <td>Overcollateralized (ETH / LSTs) &rarr; BOLD</td>
-            <td>Live (2024) · ~$74M</td>
-            <td>Ethereum (widely forked)</td>
+            <td><a href="https://lens.iris.credit/posts/about-iris" target="_blank" rel="noopener">IRIS</a></td>
+            <td class="wide" data-label="Core mechanism">Origination layer: registered solvers quote a fixed rate per request; the loan opens on an existing variable-rate market and the solver carries the rate risk</td>
+            <td data-label="Fixed term">Yes &ndash; any number of days (1&ndash;90 at launch)</td>
+            <td data-label="Rate set by">Competitive solver RFQ; best signed quote wins</td>
+            <td class="wide" data-label="Collateral / risk">wstETH, cbBTC or WBTC at the underlying venue; solver bond covers negative carry</td>
+            <td data-label="Status &amp; size"><span class="pill new">New</span> live since 10 Nov 2026 <span class="tvl">Volume not disclosed</span></td>
+            <td data-label="Chains">Ethereum (on Aave V3, SparkLend, Morpho Blue)</td>
           </tr>
           <tr class="matrix-takeaway">
             <td>Takeaway</td>
-            <td colspan="6">The field divides on one thing: <em>how the rate is discovered</em> &ndash; auction, bond price, order book, an offer, a token you hold, pool utilization, a swap, a solver RFQ, or simple borrower decree. Rank the live protocols by net TVL, the only honest cross-protocol ruler, and <strong>Wildcat (~$150M)</strong> leads with <strong>Liquity V2 (~$74M)</strong> behind it; everything else is under ~$75M. <strong>Iris Credit</strong> deliberately breaks the TVL comparison: it plans to originate against liquidity already sitting in variable-rate venues, with solver bonds guaranteeing the fixed quote. That could solve maturity-pool fragmentation, but a curated testnet is still mechanism validation, not public-market demand evidence.</td>
+            <td colspan="6">The field divides on one thing: <em>how the rate is discovered</em> &ndash; an offer, a solver RFQ, an auction, a bond price, an order book, a token you hold, pool utilization, a swap, or simple borrower decree. Rank the live protocols by net TVL, the only honest cross-protocol ruler, and <strong>Morpho Midnight (~$202M)</strong> leads with <strong>Wildcat (~$129M)</strong> behind it; everything else is under $45M. <strong>IRIS</strong> deliberately breaks the TVL comparison: it originates against liquidity already sitting in variable-rate venues, with solver bonds guaranteeing the fixed quote. That could solve maturity-pool fragmentation &ndash; but until it publishes volume, mainnet is evidence that the mechanism runs, not that borrowers want it.</td>
           </tr>
         </tbody>
       </table>
     </div>
-    <div class="footer"><span>Comparison matrix</span><span>TVL: DefiLlama, Jun 2026 · Midnight Aug 2026 · Iris testnet Aug 2026</span></div>
+    <div class="footer"><span>Comparison matrix</span><span>Size: DefiLlama, 18 Dec 2026 · rows ranked by net TVL</span></div>
   </section>
 
-  <!-- ============ 06 – MORPHO MIDNIGHT ============ -->
-  <section class="slide">
-    <div class="top-bar protocol-bar" data-slide="06 / 13"><span>The offer-book bet</span></div>
-    <div class="protocol-badge" style="margin-bottom: 24px;">
+  <!-- ============ 07 – MORPHO MIDNIGHT ============ -->
+  <section class="slide" id="midnight">
+    <div class="top-bar protocol-bar" data-slide="07 / 15"><span>The offer-book bet</span></div>
+    <div class="protocol-badge">
       <span class="num-block">01</span>
-      <span class="name-block">Morpho Midnight <span class="prelaunch-badge" style="border-color:#F2EBDD; color:#F2EBDD;">Live 21 Jul 2026</span></span>
+      <span class="name-block">Morpho Midnight <span class="prelaunch-badge">Live 21 Jul 2026 · ~$202M</span></span>
     </div>
-    <h2>Both sides <em>quote the rate</em>.<br>No curve, no oracle for price &ndash; just offers.</h2>
+    <h2>Both sides <em>quote the rate</em>. <br>Five months in, it is the biggest book here.</h2>
 
     <div class="two-col">
       <div>
         <p>Midnight is Morpho&#x2019;s non-custodial protocol for <strong>fixed-rate, fixed-term credit</strong> &ndash; a separate primitive alongside Morpho Blue&#x2019;s variable-rate pools, not a layer on top of them. There is <strong>no interest-rate model</strong>: lenders and borrowers <em>quote both sides</em> of each isolated market, and the rate is whatever the offers clear at. Rates are set by participants and are explicitly not guaranteed.</p>
         <p>Credit risk is <em>collateralized, not ranked</em> &ndash; each lender holds their own overcollateralized position. Midnight removes rate and term uncertainty; it does not tranche or subordinate default risk.</p>
-      </div>
-      <div>
-        <h4>Why it matters</h4>
-        <ul style="padding-left: 18px;">
+        <h4 class="section-gap-sm">Why it matters</h4>
+        <ul class="plain-list">
           <li>The largest curator-vault ecosystem in DeFi now frames itself around <strong>two</strong> market structures: variable-rate open-term, and fixed-rate fixed-term.</li>
           <li>An open offer book quoting fixed-term USDC against pristine collateral becomes a <strong>public benchmark</strong> &ndash; every negotiated fixed coupon elsewhere now has a visible market rate to clear.</li>
         </ul>
-        <div class="callout" style="margin-top: 18px;">
-          <h4>Status check &ndash; read this</h4>
-          <p>Shipped <strong>21 July 2026</strong>, but deliberately throttled: <strong>Base only, cbBTC/USDC only</strong>, a limited set of maturities. TVL is <strong>~$1.9M</strong> &ndash; against the multi-billion Morpho network it plugs into, that is a rounding error. Auto-rolling, callbacks and a <strong>Vault adapter</strong> are roadmap, not shipped. The launch answered &ldquo;does it exist&rdquo;; it has not yet answered &ldquo;does anyone want it.&rdquo;</p>
+      </div>
+
+      <figure class="figure">
+        <h4 class="figure-title">Midnight since launch · 21 Jul &ndash; 18 Dec 2026</h4>
+        <div class="chart-legend">
+          <span class="k-tvl"><i></i>TVL <b>$202M</b></span>
+          <span class="k-loans"><i></i>Active loans <b>$112M</b></span>
+        </div>
+        <div class="chart-plot">
+          <span class="g" style="--y: 16.67"><span>$200M</span></span>
+          <span class="g" style="--y: 37.5"><span>$150M</span></span>
+          <span class="g" style="--y: 58.33"><span>$100M</span></span>
+          <span class="g" style="--y: 79.17"><span>$50M</span></span>
+          <svg viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true" focusable="false" data-series="midnight-big"><path class="c-area" d="M2 119.5 L14 119.5 L18 118.8 L34 119 L36 118.3 L58 118.3 L64 117.8 L72 117.8 L78 118.7 L92 118.1 L124 118 L132 117.4 L144 117.8 L160 117.3 L162 116.4 L172 116.3 L182 114.7 L184 112.9 L186 112.1 L188 100.1 L190 62.8 L194 63.2 L196 62.9 L200 58.6 L202 58.7 L204 55.8 L208 55 L210 55.8 L212 53.9 L214 38.5 L216 40 L218 39.4 L220 36.8 L222 39.2 L224 35.9 L226 36.6 L228 36.3 L230 18.5 L232 18.2 L234 23.8 L236 19.2 L238 5.8 L240 5.5 L246 12.7 L248 8.5 L250 6.2 L252 7 L254 18.8 L256 17.9 L258 15.8 L260 22.6 L262 24.4 L264 23.7 L268 23.9 L270 24.9 L272 27.1 L274 34.2 L278 21.7 L282 15.5 L284 10.5 L286 20.7 L290 18.1 L292 17.7 L294 22.8 L296 24.5 L300 18.8 L300 120 L2 120 Z"/><path class="c-tvl" vector-effect="non-scaling-stroke" d="M2 119.5 L14 119.5 L18 118.8 L34 119 L36 118.3 L58 118.3 L64 117.8 L72 117.8 L78 118.7 L92 118.1 L124 118 L132 117.4 L144 117.8 L160 117.3 L162 116.4 L172 116.3 L182 114.7 L184 112.9 L186 112.1 L188 100.1 L190 62.8 L194 63.2 L196 62.9 L200 58.6 L202 58.7 L204 55.8 L208 55 L210 55.8 L212 53.9 L214 38.5 L216 40 L218 39.4 L220 36.8 L222 39.2 L224 35.9 L226 36.6 L228 36.3 L230 18.5 L232 18.2 L234 23.8 L236 19.2 L238 5.8 L240 5.5 L246 12.7 L248 8.5 L250 6.2 L252 7 L254 18.8 L256 17.9 L258 15.8 L260 22.6 L262 24.4 L264 23.7 L268 23.9 L270 24.9 L272 27.1 L274 34.2 L278 21.7 L282 15.5 L284 10.5 L286 20.7 L290 18.1 L292 17.7 L294 22.8 L296 24.5 L300 18.8"/><path class="c-loans" vector-effect="non-scaling-stroke" d="M2 119.9 L34 119.3 L36 118.8 L64 118.5 L72 118.5 L80 119.1 L92 118.7 L134 118.8 L160 118.3 L162 117.9 L180 117.3 L186 115.1 L188 106.5 L190 91 L196 90.8 L198 90 L204 85 L210 84.9 L212 84.4 L214 83.3 L216 76.7 L218 76.4 L220 74.8 L222 74.9 L224 73.9 L228 73.7 L230 63.8 L236 63.9 L238 56.3 L250 56.5 L252 58.6 L258 58.4 L260 64.1 L274 64.2 L276 74.6 L278 74.4 L280 71.6 L282 64.4 L284 64.2 L286 64.8 L298 64.7 L300 64.1"/></svg>
+          <span class="s-mark flip" style="--x: 32.67; --y: 64"><span>8 Sep · Ethereum</span></span>
+          <span class="s-mark flip" style="--x: 60.67; --y: 22"><span>20&ndash;30 Oct · $11M &rarr; $123M</span></span>
+          <span class="s-mark flip" style="--x: 80; --y: -9"><span>peak $229M · 18 Nov</span></span>
+        </div>
+        <div class="chart-x">
+          <span style="--x: 0">21 Jul</span><span style="--x: 28">Sep</span><span style="--x: 48">Oct</span><span style="--x: 68.67">Nov</span><span style="--x: 88.67">Dec</span>
+        </div>
+        <figcaption>DefiLlama daily series. TVL is what sits in the contracts, mostly collateral; active loans are what borrowers owe. 96% of the TVL is on Ethereum ($194M), the rest on Base ($8M).</figcaption>
+      </figure>
+    </div>
+
+    <div class="callout section-gap">
+      <h4>Status check &ndash; read this</h4>
+      <p>In August this page said the launch had answered &ldquo;does it exist&rdquo; but not &ldquo;does anyone want it&rdquo;, with TVL at ~$1.9M. It has now. Midnight reached Ethereum on <strong>8 September</strong>, added multi-collateral markets and USDT loans in early December, and carries <strong>~$112M of live fixed-rate loans</strong> against ~$202M of TVL. What the series cannot tell you is how broad that demand is: the book grew twelve-fold in ten days in late October rather than gradually, which looks like a distribution event, not a slow market forming. Deployments on Arbitrum, Arc and Robinhood Chain show no TVL yet, and a Vault adapter &ndash; the route for Morpho&#x2019;s curator vaults to lend here &ndash; was reported in mid-December.</p>
+    </div>
+
+    <figure class="figure section-gap">
+      <h4 class="figure-title">What early exits cost on Midnight today · IRIS analysis of 228 early exits on Base</h4>
+      <div class="tiles">
+        <div class="tile">
+          <div class="t-label">Paid more than the contract rate</div>
+          <div class="t-value"><span class="accent">93%</span></div>
+          <div class="t-viz"><div class="meter" style="--pct: 93" role="img" aria-label="93 percent"><i></i></div></div>
+          <p>of 228 early exits &ndash; loans over $100, held for more than half a day.</p>
+        </div>
+        <div class="tile">
+          <div class="t-label">Median rate · contracted vs. paid</div>
+          <div class="t-value">4.87%<span class="arrow">&rarr;</span><span class="accent">14.34%</span></div>
+          <div class="t-viz">
+            <div class="pair" style="--max: 14.34">
+              <div style="--v: 4.87"><i></i><span>contract rate <b>4.87%</b></span></div>
+              <div class="is-key" style="--v: 14.34"><i></i><span>days used <b>14.34%</b></span></div>
+            </div>
+          </div>
+          <p>annualized over the days actually used, because repaying early still pays the full face value at maturity.</p>
+        </div>
+        <div class="tile">
+          <div class="t-label">Median exit point</div>
+          <div class="t-value"><span class="accent">29%</span></div>
+          <div class="t-viz">
+            <div class="term-strip" style="--pct: 29" role="img" aria-label="29 percent of the term used"><i></i><b></b></div>
+            <div class="term-key"><span>term used</span><span>term paid for</span></div>
+          </div>
+          <p>of the way into the chosen term. Under a third of the term used; all of it paid for.</p>
         </div>
       </div>
-    </div>
-    <div class="footer"><span>01 · Morpho Midnight</span><span>Offer-based · live 21 Jul 2026</span></div>
+      <figcaption>Source: analysis by the <a href="https://lens.iris.credit/posts/about-iris" target="_blank" rel="noopener">IRIS</a> team &ndash; a competitor &ndash; shared with the author in December 2026. The dataset is not public and the figures are not independently reproduced here. Two things to hold against them: the sample is Midnight on Base, which holds about 4% of Midnight&#x2019;s TVL today, and the medians are per loan, not dollar-weighted. Midnight&#x2019;s documentation also describes a second way out &ndash; buying your own obligation back from resting offers below face value &ndash; whose price depends on how deep the book is that day.</figcaption>
+    </figure>
+
+    <div class="footer"><span>01 · Morpho Midnight</span><span>Offer-based · DefiLlama, 18 Dec 2026</span></div>
   </section>
 
-  <!-- ============ 07 – TERM FINANCE ============ -->
-  <section class="slide">
-    <div class="top-bar protocol-bar" data-slide="07 / 13"><span>The auction bet</span></div>
-    <div class="protocol-badge" style="margin-bottom: 24px;">
+  <!-- ============ 08 – IRIS ============ -->
+  <section class="slide" id="iris">
+    <div class="top-bar protocol-bar" data-slide="08 / 15"><span>The solver bet</span></div>
+    <div class="protocol-badge">
       <span class="num-block">02</span>
+      <span class="name-block">IRIS <span class="prelaunch-badge">Live on Ethereum · 10 Nov 2026</span></span>
+    </div>
+    <h2>Keep the variable pool. <br><em>Bond a solver</em> to fix the rate.</h2>
+    <p class="subtitle"><a href="https://lens.iris.credit/posts/about-iris" target="_blank" rel="noopener">IRIS</a> does not build a fixed-rate market. It is an origination layer on top of the variable-rate ones: the loan sits on Aave or Morpho, and a bonded third party absorbs the difference between what the pool charges and what the borrower was quoted.</p>
+
+    <ol class="flow section-gap">
+      <li>
+        <div class="f-who">Borrower</div>
+        <div class="f-verb">Ask</div>
+        <p>Request a loan for the exact number of days needed &ndash; say 23, or 61 &ndash; against wstETH, cbBTC or WBTC.</p>
+        <span class="f-fact">No maturity calendar</span>
+      </li>
+      <li>
+        <div class="f-who">Solvers</div>
+        <div class="f-verb">Quote</div>
+        <p>Registered solvers compete to quote one fixed rate. The best signed quote comes back in about three seconds.</p>
+        <span class="f-fact">An RFQ, not a pool</span>
+      </li>
+      <li>
+        <div class="f-who">Venue</div>
+        <div class="f-verb">Open</div>
+        <p>The loan itself opens on Aave&#x2019;s or Morpho&#x2019;s existing variable-rate markets &ndash; the deepest liquidity already on-chain.</p>
+        <span class="f-fact">No new lending pool</span>
+      </li>
+      <li>
+        <div class="f-who">Solver</div>
+        <div class="f-verb">Guarantee</div>
+        <p>The solver posts a bond and pays the difference whenever the variable rate runs above the quote. The borrower&#x2019;s cost stays fixed.</p>
+        <span class="f-fact">No lender per trade</span>
+      </li>
+    </ol>
+
+    <div class="two-col section-gap">
+      <figure class="figure">
+        <h4 class="figure-title">How the quote holds · illustrative schematic, not market data</h4>
+        <div class="schematic-plot">
+          <svg viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="sc-keep" d="M0 80 L0 96 L30 90 L55 98 L80 85 L85.9 80 Z"/><path class="sc-keep" d="M205.5 80 L222 92 L245 102 L270 94 L300 100 L300 80 Z"/><path class="sc-pay" d="M85.9 80 L100 68 L120 48 L140 32 L160 42 L180 64 L200 76 L205.5 80 Z"/><path class="sc-var" vector-effect="non-scaling-stroke" d="M0 96 L30 90 L55 98 L80 85 L100 68 L120 48 L140 32 L160 42 L180 64 L200 76 L222 92 L245 102 L270 94 L300 100"/><path class="sc-fixed" vector-effect="non-scaling-stroke" d="M0 80 L300 80"/></svg>
+          <span class="sc-label c" style="--x: 48.6; --y: 3"><b>Solver&#x2019;s bond pays</b><br>the difference</span>
+          <span class="sc-label tag" style="--x: 2; --y: 55"><b>Fixed quote</b></span>
+          <span class="sc-label" style="--x: 2; --y: 89">Variable rate at the venue</span>
+          <span class="sc-label r" style="--x: 99; --y: 89">Solver keeps the spread</span>
+        </div>
+        <div class="schematic-axes"><span>day 1</span><span>days of the loan &rarr;</span><span>maturity</span></div>
+        <figcaption>A drawing of the mechanism, not a price history: no rates on this chart are real. The borrower pays the fixed quote throughout. When the venue&#x2019;s variable rate is under the quote the solver earns the gap; when it is over, the bond covers it.</figcaption>
+      </figure>
+
+      <div>
+        <h4>What it removes</h4>
+        <ul class="plain-list small">
+          <li><strong>The pool.</strong> No fixed-maturity liquidity has to be bootstrapped; the capital is already sitting in Aave and Morpho.</li>
+          <li><strong>The calendar.</strong> Terms are quoted per request &ndash; any number of days, 1 to 90 at launch &ndash; instead of a handful of expiry dates.</li>
+          <li><strong>The matched lender.</strong> Nobody has to show up on the other side of each trade.</li>
+        </ul>
+        <h4 class="section-gap-sm">What it adds</h4>
+        <ul class="plain-list small">
+          <li><strong>A solver to trust.</strong> The fixed rate is only as good as the bond behind it. Per launch coverage, if floating costs erode a bond far enough anyone can liquidate it; the fixed rate then ends and the borrower is back on the venue&#x2019;s variable rate.</li>
+          <li><strong>Pricing you cannot see.</strong> Quotes are made per request, so there is no public curve to benchmark against &ndash; the opposite of Midnight&#x2019;s open offer book.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout section-gap">
+      <h4>Status check &ndash; read this</h4>
+      <p>Live on Ethereum since <strong>10 November 2026</strong>, lending USDC or USDT against <strong>wstETH, cbBTC and WBTC</strong>; launch coverage listed Aave V3 and SparkLend for all six pairs and Morpho Blue for five. IRIS has published no TVL or loan volume since launch, and it does not appear on DefiLlama &ndash; its loans sit inside Aave&#x2019;s and Morpho&#x2019;s own numbers &ndash; so it is the one protocol here that cannot yet be sized. On exits, the team says early repayment that charges only for the days used is &ldquo;the direction we&#x2019;re heading next&rdquo;. It is not there yet: as launched, a borrower who repays early still owes interest for the full agreed term &ndash; the same behaviour its Midnight analysis measures on the previous page.</p>
+    </div>
+
+    <div class="footer"><span>02 · IRIS</span><span>Solver RFQ · mechanism as described by the IRIS team, Dec 2026</span></div>
+  </section>
+
+  <!-- ============ 09 – TERM FINANCE ============ -->
+  <section class="slide" id="term">
+    <div class="top-bar protocol-bar" data-slide="09 / 15"><span>The auction bet</span></div>
+    <div class="protocol-badge">
+      <span class="num-block">03</span>
       <span class="name-block">Term Finance</span>
     </div>
-    <h2>One <em>sealed-bid auction</em> a week sets<br>a single rate everyone pays.</h2>
+    <h2>One <em>sealed-bid auction</em> a week sets <br>a single rate everyone pays.</h2>
 
     <div class="two-col">
       <div>
         <p>Term runs <strong>recurring weekly on-chain sealed-bid auctions</strong> for terms up to ~1 year. Lenders submit the rate they&#x2019;ll accept and borrowers the rate they&#x2019;ll pay; the auction clears at a <strong>single market-clearing rate</strong> that all matched participants receive or pay &ndash; no spread, no slippage. Loans are crypto-collateralized.</p>
         <p>The pitch is fairness and certainty: everyone in a given auction transacts at the same transparent price.</p>
-      </div>
-      <div>
-        <h4>Correction vs. earlier drafts</h4>
-        <div class="callout">
-          <p>Term is <strong>no longer Ethereum-only</strong>. It is now multi-chain &ndash; Ethereum is still ~72% of TVL, but it also runs on <strong>BNB Chain, Avalanche, Arbitrum and Base</strong>.</p>
+        <div class="callout section-gap-sm">
+          <h4>August 2026 &ndash; the exploit</h4>
+          <p>On <strong>23 August 2026</strong> a malicious governance proposal drained about <strong>$8.5M</strong> (DefiLlama&#x2019;s figure and classification). TVL went from $25.8M to $6.7M in two days and is ~$1.8M today. Term had gone multi-chain &ndash; BNB Chain, Avalanche, Arbitrum, Base, later Plasma &ndash; but 98% of what is left now sits on Avalanche. The mechanism was not the thing that broke; the governance around it was.</p>
         </div>
-        <p style="margin-top: 16px;"><span class="label">Status</span><br>Live with recurring auctions · ~$13M TVL.</p>
       </div>
+      <figure class="figure">
+        <h4 class="figure-title">Term Finance TVL · 1 Jan &ndash; 18 Dec 2026</h4>
+        <div class="spark-plot tall">
+          <svg viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true" focusable="false" data-series="term"><path class="s-area" d="M0 4.7 L1.7 3.4 L2.6 5.7 L4.3 4.9 L6.8 14.2 L7.7 14.3 L8.5 9.2 L12 7.6 L12.8 12 L16.2 12.8 L17.1 14.1 L21.4 14.7 L23.9 13.7 L27.4 19.3 L29.1 18.6 L30.8 21.9 L31.6 19.8 L35.9 20.7 L36.8 26.6 L38.5 21.4 L46.2 23 L47.9 21.8 L54.7 21.3 L59 21.9 L59.8 24 L61.5 23.6 L64.1 19.7 L69.2 21.7 L71.8 20.1 L73.5 22.4 L82.9 19.5 L83.8 22.6 L86.3 21.7 L87.2 22.5 L88 19.2 L91.5 19 L94.9 21 L96.6 27 L100.9 27.2 L101.7 39.5 L102.6 39.7 L105.1 39.7 L107.7 27.2 L118.8 28.5 L129.1 27.5 L134.2 30.4 L142.7 29 L144.4 31.5 L145.3 29.9 L147.9 30.2 L149.6 30.8 L150.4 37.3 L153 31.9 L157.3 30.2 L165.8 29.8 L167.5 28.7 L177.8 28.9 L178.6 18.2 L181.2 13.8 L189.7 14.7 L192.3 11.1 L196.6 10.6 L199.1 3 L200 4.1 L200.9 43 L217.1 46 L293.2 46.5 L297.4 53.4 L300 53.4 L300 60 L0 60 Z"/><path class="s-line" vector-effect="non-scaling-stroke" d="M0 4.7 L1.7 3.4 L2.6 5.7 L4.3 4.9 L6.8 14.2 L7.7 14.3 L8.5 9.2 L12 7.6 L12.8 12 L16.2 12.8 L17.1 14.1 L21.4 14.7 L23.9 13.7 L27.4 19.3 L29.1 18.6 L30.8 21.9 L31.6 19.8 L35.9 20.7 L36.8 26.6 L38.5 21.4 L46.2 23 L47.9 21.8 L54.7 21.3 L59 21.9 L59.8 24 L61.5 23.6 L64.1 19.7 L69.2 21.7 L71.8 20.1 L73.5 22.4 L82.9 19.5 L83.8 22.6 L86.3 21.7 L87.2 22.5 L88 19.2 L91.5 19 L94.9 21 L96.6 27 L100.9 27.2 L101.7 39.5 L102.6 39.7 L105.1 39.7 L107.7 27.2 L118.8 28.5 L129.1 27.5 L134.2 30.4 L142.7 29 L144.4 31.5 L145.3 29.9 L147.9 30.2 L149.6 30.8 L150.4 37.3 L153 31.9 L157.3 30.2 L165.8 29.8 L167.5 28.7 L177.8 28.9 L178.6 18.2 L181.2 13.8 L189.7 14.7 L192.3 11.1 L196.6 10.6 L199.1 3 L200 4.1 L200.9 43 L217.1 46 L293.2 46.5 L297.4 53.4 L300 53.4"/></svg>
+          <span class="s-mark flip" style="--x: 66.67"><span>23 Aug · $8.5M exploit</span></span>
+        </div>
+        <div class="spark-foot"><span>1 Jan <b>$26M</b></span><span>21 Jun <b>$13M</b></span><span>22 Aug <b>$26M</b></span><span>18 Dec <b>$1.8M</b></span></div>
+        <figcaption>DefiLlama daily TVL, drawn to its 2026 peak of $26.3M.</figcaption>
+        <p class="section-gap-sm"><span class="label">Status</span><br>Live, on a fraction of its former liquidity · ~$1.8M TVL.</p>
+      </figure>
     </div>
-    <div class="footer"><span>02 · Term Finance</span><span>Auctions · multi-chain</span></div>
+    <div class="footer"><span>03 · Term Finance</span><span>Auctions · DefiLlama, 18 Dec 2026</span></div>
   </section>
 
-  <!-- ============ 08 – TOKENIZED-BOND FAMILY ============ -->
-  <section class="slide">
-    <div class="top-bar" data-slide="08 / 13"><span>The tokenized-bond model</span></div>
+  <!-- ============ 10 – TOKENIZED-BOND FAMILY ============ -->
+  <section class="slide" id="bonds">
+    <div class="top-bar" data-slide="10 / 15"><span>The tokenized-bond model</span></div>
     <h2>Turn the loan into a <em>tradable bond</em>.</h2>
-    <p class="subtitle">Strip the jargon and it is the oldest trick in fixed income: sell a dollar for ninety cents today, repay a dollar at maturity &ndash; a zero-coupon bond with a wallet address. The model&#x2019;s pioneer, <strong>Notional</strong>, is now in the graveyard (page 12), which tells you most of what you need: this is the most crowded corner of the field and the one that has already buried its leader. Three live attempts remain &ndash; <strong>TermMax</strong> on an AMM, <strong>Fira</strong> on supply-and-demand markets, and <strong>Secured Finance</strong> on a real order book.</p>
+    <p class="subtitle">Strip the jargon and it is the oldest trick in fixed income: sell a dollar for ninety cents today, repay a dollar at maturity &ndash; a zero-coupon bond with a wallet address. The model&#x2019;s pioneer, <strong>Notional</strong>, is now in the graveyard (page 15), which tells you most of what you need: this is the most crowded corner of the field and the one that has already buried its leader. Three live attempts remain &ndash; <strong>TermMax</strong> on an AMM, <strong>Fira</strong> on supply-and-demand markets, and <strong>Secured Finance</strong> on a real order book. In 2026 only one of the three grew.</p>
 
-    <div style="margin-top: 12px;">
+    <div class="protocol-stack">
       <div class="protocol-grid">
-        <div class="num">03</div>
+        <div class="num">04</div>
         <div class="body">
-          <h3>TermMax <span style="font-size: 14px; color: var(--muted);">(ts.finance)</span></h3>
-          <p>A fixed-rate marketplace with maturity dates, built on tokenized instruments &ndash; <strong>FT</strong> (Fixed-rate Token, a zero-coupon bond), <strong>XT</strong>, and <strong>GT</strong> (loan-position) &ndash; priced through a custom <strong>AMM</strong> using &ldquo;Range Orders.&rdquo; Isolated positions, one-click leverage/looping, live on <strong>~8 chains</strong> (Ethereum is the bulk, plus Base, BNB Chain, Arbitrum, Berachain, X Layer, Hyperliquid, BSquared).</p>
+          <h3>TermMax <span class="site">(ts.finance)</span></h3>
+          <p>A fixed-rate marketplace with maturity dates, built on tokenized instruments &ndash; <strong>FT</strong> (Fixed-rate Token, a zero-coupon bond), <strong>XT</strong>, and <strong>GT</strong> (loan-position) &ndash; priced through a custom <strong>AMM</strong> using &ldquo;Range Orders.&rdquo; Isolated positions, one-click leverage/looping, deployed on <strong>nine chains</strong> (Ethereum, BNB Chain, Arbitrum, Base, Berachain, X Layer, Hyperliquid, BSquared, Robinhood Chain).</p>
           <ul>
-            <li><strong>Correction:</strong> it <em>migrated from an orderbook to an AMM</em> &ndash; it is not &ldquo;maker-taker order matching.&rdquo;</li>
+            <li><strong>Read the number carefully:</strong> DefiLlama tracked ~$33M here in June and ~$26M on 21 October; five days later it showed $0.7M, and it reads <strong>~$0.2M</strong> today. This brief found no announcement, exploit report or migration notice that explains the drop, and DefiLlama had already flagged the protocol for &ldquo;unproductive positions that may contribute to inflated metrics.&rdquo; Treat the figure as what is <em>tracked</em>, not as a verified collapse.</li>
+            <li>It <em>migrated from an orderbook to an AMM</em> &ndash; it is not &ldquo;maker-taker order matching.&rdquo; A strategic round led by YZi Labs was announced on 25 Aug 2026.</li>
           </ul>
         </div>
         <div class="edge"><span class="edge-label">Edge</span>The most chains, and the slickest one-click leverage of the fixed-rate set.</div>
       </div>
 
       <div class="protocol-grid">
-        <div class="num">04</div>
+        <div class="num">05</div>
         <div class="body">
-          <h3>Fira <span style="font-size: 14px; color: var(--muted);">(fira.money)</span> <span class="prelaunch-badge" style="color:var(--accent); border-color:var(--accent);">~$5M net TVL</span></h3>
+          <h3>Fira <span class="site">(fira.money)</span> <span class="prelaunch-badge">~$37M net TVL</span></h3>
           <p>Fira makes <strong>fixed-rate, fixed-maturity credit a native on-chain primitive</strong>, with rates discovered by <strong>supply and demand rather than a utilization curve</strong> &ndash; producing real yield curves and defined maturities. Each position is split into composable tokens: a <strong>Bond Token</strong> (principal; trades at a discount, redeems 1:1 at maturity &ndash; a zero-coupon bond), a <strong>Coupon Token</strong> (the yield, sellable upfront), and <strong>FiraWrapped</strong> collateral. Markets are isolated, each with its own collateral, loan token and risk profile. Its pitch: &ldquo;<em>Lock rates. Sell yield. Exit anytime.</em>&rdquo;</p>
           <ul>
-            <li><strong>The scale story &ndash; read the metric carefully:</strong> live since early 2026 (a pre-launch from 8 Jan migrated users off <strong>Euler</strong>), Fira posts a large gross loan book, on Ethereum, with six audits (Sherlock, Spearbit/Cantina, Hexens, yAudit). But DefiLlama&#x2019;s <em>netted</em> TVL &ndash; the figure that strips out recycled/looped collateral &ndash; reads only <strong>~$5M</strong>. Ranked by net TVL, the only apples-to-apples measure across the field, Fira is one of the <em>smallest</em> live protocols here, not the largest.</li>
+            <li><strong>The scale story &ndash; read the metric carefully:</strong> Fira posts a ~$408M loan book on Ethereum with six audits (Sherlock, Spearbit/Cantina, Hexens, yAudit). Nearly all of it is one market, <strong>UZR</strong>: holders of Usual&#x2019;s bUSD0 borrow USD0 to a June 2028 maturity at 0% plus a 0.10% service fee, and the <strong>Usual DAO &ndash; which bought Fira in January 2026 (UIP-17) &ndash; is that market&#x2019;s only lender</strong>. That is a treasury facility with a bond wrapper, not a rate anyone discovered.</li>
+            <li>DefiLlama&#x2019;s <em>netted</em> TVL is the fairer read: <strong>~$37M</strong>, its high so far and up from ~$6M in June. On that ruler Fira is fourth in the field &ndash; real, growing, and an order of magnitude smaller than its headline.</li>
           </ul>
         </div>
         <div class="edge"><span class="edge-label">Edge</span>Real supply/demand yield curves with composable bond + coupon tokens &ndash; and you can sell the coupon for cash today.</div>
       </div>
 
       <div class="protocol-grid">
-        <div class="num">05</div>
+        <div class="num">06</div>
         <div class="body">
-          <h3>Secured Finance <span style="font-size: 14px; color: var(--muted);">(secured.finance)</span></h3>
+          <h3>Secured Finance <span class="site">(secured.finance)</span></h3>
           <p>The one true <strong>on-chain central-limit order book</strong> in the set. Lenders and borrowers post limit orders for tokenized <strong>zero-coupon bonds</strong> at fixed maturities; a periodic <strong>Itayose</strong> opening auction discovers the first price, then continuous matching takes over. A filled order mints a transferable ERC-20 bond (e.g. &ldquo;ZC ETH SEP2026&rdquo;). It also issues the <strong>USDFC</strong> stablecoin on Filecoin and is pushing RWA integration.</p>
           <ul>
-            <li><strong>Caveat:</strong> mechanism-rich but tiny &ndash; <strong>~$0.6M TVL</strong>, the smallest live protocol here, spread across <strong>Filecoin</strong> (the bulk), Ethereum, Arbitrum, Polygon zkEVM and Avalanche.</li>
+            <li><strong>Caveat:</strong> mechanism-rich but tiny &ndash; <strong>~$0.5M TVL</strong>, on <strong>Filecoin</strong> (the bulk), Ethereum and Arbitrum; the Polygon zkEVM and Avalanche deployments hold nothing today. A small oracle-manipulation exploit in September 2026 cost about $0.1M (DefiLlama).</li>
           </ul>
         </div>
         <div class="edge"><span class="edge-label">Edge</span>The closest thing to a TradFi bond order book on-chain &ndash; and the only one Filecoin-native.</div>
       </div>
     </div>
-    <div class="footer"><span>03&ndash;05 · TermMax, Fira &amp; Secured Finance</span><span>Tokenized zero-coupon bonds</span></div>
+    <div class="footer"><span>04&ndash;06 · TermMax, Fira &amp; Secured Finance</span><span>Tokenized zero-coupon bonds</span></div>
   </section>
 
-  <!-- ============ 09 – RATE-AS-A-TOKEN / POOLS ============ -->
-  <section class="slide">
-    <div class="top-bar" data-slide="09 / 13"><span>Rights &amp; pools</span></div>
-    <h2>Price the <em>right to borrow</em>,<br>or the pool itself.</h2>
+  <!-- ============ 11 – RATE-AS-A-TOKEN / POOLS ============ -->
+  <section class="slide" id="rights">
+    <div class="top-bar" data-slide="11 / 15"><span>Rights &amp; pools</span></div>
+    <h2>Price the <em>right to borrow</em>, <br>or the pool itself.</h2>
 
-    <div style="margin-top: 12px;">
+    <div class="protocol-stack">
       <div class="protocol-grid">
-        <div class="num">06</div>
+        <div class="num">07</div>
         <div class="body">
           <h3>Inverse Finance &ndash; FiRM</h3>
           <p>Fixed-rate borrowing of the <strong>DOLA</strong> stablecoin via <strong>DBR (DOLA Borrowing Rights)</strong>: 1 DBR = the right to borrow 1 DOLA for one year, depleting over time as the interest cost. Buy the DBR you need upfront and the price you pay <em>is</em> your locked annual rate. Duration is flexible/indefinite; overcollateralized. A yield-bearing <strong>sDOLA</strong> version also exists.</p>
           <ul>
-            <li><strong>Correction:</strong> TVL is <strong>~$20M (FiRM) / ~$26M (protocol)</strong>, not &ldquo;~$60M.&rdquo; FiRM was the safety-first redesign after Inverse&#x2019;s 2022 exploits.</li>
+            <li>FiRM&#x2019;s TVL is <strong>~$14M</strong>, down from ~$69M on 1 January 2026 and ~$20M in June &ndash; a slide with no exploit behind it. FiRM was the safety-first redesign after Inverse&#x2019;s two 2022 exploits.</li>
           </ul>
         </div>
         <div class="edge"><span class="edge-label">Edge</span>Pay once, hold the right &ndash; rate certainty without a fixed end date.</div>
       </div>
 
       <div class="protocol-grid">
-        <div class="num">07</div>
+        <div class="num">08</div>
         <div class="body">
           <h3>Exactly Protocol</h3>
           <p>Borrow and lend at fixed rates across specific maturities. Exactly runs <strong>fixed-rate pools (one per maturity) bridged by a single shared variable-rate pool</strong>; each maturity&#x2019;s rate is set by its own utilization.</p>
           <ul>
-            <li><strong>Correction:</strong> this is <em>not</em> a &ldquo;decentralized Interest Rate Swap&rdquo; &ndash; its own docs note no AMM or IRS is needed. It is <strong>still live</strong>, having survived a ~$7.2M Aug-2023 exploit (re-audited, users compensated, resumed). Chains are <strong>Optimism + Base</strong> (Ethereum now dormant); ~$3.8M TVL.</li>
+            <li>This is <em>not</em> a &ldquo;decentralized Interest Rate Swap&rdquo; &ndash; its own docs note no AMM or IRS is needed. It is <strong>still live</strong>, having survived an August 2023 exploit (logged by DefiLlama at $7.6M; re-audited, users compensated, resumed). Chains are <strong>Base + Optimism</strong> (Ethereum now dormant). TVL is <strong>~$9.6M</strong>, up from ~$3.8M in June &ndash; one of only three protocols here that grew in the second half.</li>
           </ul>
         </div>
-        <div class="edge"><span class="edge-label">Edge</span>The only one here that has taken a real hit &ndash; and kept operating.</div>
+        <div class="edge"><span class="edge-label">Edge</span>It took a real hit in 2023, kept operating &ndash; and is quietly growing.</div>
       </div>
     </div>
-    <div class="footer"><span>06&ndash;07 · Inverse &amp; Exactly</span><span>Borrowing rights · maturity pools</span></div>
+    <div class="footer"><span>07&ndash;08 · Inverse &amp; Exactly</span><span>Borrowing rights · maturity pools</span></div>
   </section>
 
-  <!-- ============ 10 – OVERLAY, ORIGINATION & BORROWER-LED ============ -->
-  <section class="slide">
-    <div class="top-bar" data-slide="10 / 13"><span>Overlay &amp; origination</span></div>
-    <h2>Hedge the float, <em>underwrite it</em>,<br>or write your own terms.</h2>
+  <!-- ============ 12 – OVERLAY & BORROWER-LED ============ -->
+  <section class="slide" id="overlay">
+    <div class="top-bar" data-slide="12 / 15"><span>Overlay &amp; borrower-led</span></div>
+    <h2>Hedge the float, <br>or <em>write your own terms</em>.</h2>
 
-    <div style="margin-top: 12px;">
+    <div class="protocol-stack">
       <div class="protocol-grid">
-        <div class="num">08</div>
+        <div class="num">09</div>
         <div class="body">
           <h3>IPOR</h3>
           <p><strong>Inter Protocol Over-block Rate.</strong> Rather than a standalone money market, IPOR&#x2019;s original product was an <strong>interest-rate swap</strong>: a borrower already on a variable-rate platform (Aave, Compound) swaps their floating rate for a fixed one &ndash; predictability without moving collateral.</p>
           <ul>
-            <li><strong>Correction:</strong> the acronym is &ldquo;Over-<em>block</em> Rate&rdquo; (per-block on-chain data, à la LIBOR/SOFR), <em>not</em> &ldquo;Over-the-counter.&rdquo; IPOR has largely <strong>pivoted from IRS to &ldquo;Fusion,&rdquo;</strong> institutional yield-vault infrastructure; the token is migrating IPOR&rarr;FUSN. The swap product is now legacy.</li>
+            <li>The acronym is &ldquo;Over-<em>block</em> Rate&rdquo; (per-block on-chain data, à la LIBOR/SOFR), <em>not</em> &ldquo;Over-the-counter.&rdquo; IPOR has <strong>pivoted from swaps to &ldquo;Fusion,&rdquo;</strong> institutional yield-vault infrastructure, with a planned IPOR&rarr;FUSN token migration. The numbers show how complete the pivot is: ~$66M in Fusion vaults against <strong>~$0.4M</strong> left in the swap pools.</li>
           </ul>
         </div>
         <div class="edge"><span class="edge-label">Edge</span>Fix your rate without leaving Aave &ndash; if you can find swap liquidity.</div>
       </div>
 
       <div class="protocol-grid">
-        <div class="num">09</div>
+        <div class="num">10</div>
         <div class="body">
           <h3>Wildcat Finance</h3>
-          <p>A <strong>borrower-led</strong>, undercollateralized, permissioned credit protocol. The borrower defines their own market &ndash; fixed rate, reserve ratio, withdrawal cycle, lender whitelist &ndash; and Wildcat provides the rails rather than underwriting the risk. V2 launched Feb 2026; counterparties include Wintermute, Amber and Keyrock.</p>
+          <p>A <strong>borrower-led</strong>, undercollateralized, permissioned credit protocol. The borrower defines their own market &ndash; fixed rate, reserve ratio, withdrawal cycle, lender whitelist &ndash; and Wildcat provides the rails rather than underwriting the risk. V2 launched in February 2025; counterparties include Wintermute, Amber and Keyrock.</p>
           <ul>
-            <li>Total customization for sophisticated borrowers; ~$150M credit outstanding. Closest in spirit to TradFi bilateral lending.</li>
+            <li>Total customization for sophisticated borrowers; <strong>~$129M credit outstanding</strong>, down from a $206M peak in April 2026, on Ethereum plus a first market on Plasma. Closest in spirit to TradFi bilateral lending &ndash; and until early November the largest book in this brief.</li>
           </ul>
         </div>
         <div class="edge"><span class="edge-label">Edge</span>The borrower sets the rate &ndash; pure bespoke, on-chain.</div>
       </div>
 
       <div class="protocol-grid">
-        <div class="num">10</div>
+        <div class="num">11</div>
         <div class="body">
-          <h3>Liquity V2 <span style="font-size: 14px; color: var(--muted);">(BOLD)</span></h3>
+          <h3>Liquity V2 <span class="site">(BOLD)</span></h3>
           <p>Immutable, overcollateralized borrowing of the <strong>BOLD</strong> stablecoin against ETH and liquid-staking tokens &ndash; where <strong>each borrower sets their own annual interest rate</strong>. The catch: your chosen rate sets your <em>redemption priority</em> (the lowest-rate loans are redeemed against first), so rate-setting doubles as a continuous, market-driven defense of the peg.</p>
           <ul>
-            <li>Live since late 2024; ~$74M TVL on Ethereum, and widely copied via its &ldquo;friendly fork&rdquo; program (Felix on HyperEVM, Nerite on Arbitrum, Quill on Scroll).</li>
+            <li>Launched January 2025 and redeployed that May after a precautionary shutdown. TVL is <strong>~$42M</strong> on Ethereum, against ~$75M in June and a $180M peak in October 2025. Widely copied via its &ldquo;friendly fork&rdquo; program (Felix on HyperEVM, Nerite on Arbitrum, Quill on Scroll).</li>
           </ul>
         </div>
         <div class="edge"><span class="edge-label">Edge</span>Name your own rate &ndash; and wear the redemption risk that comes with it.</div>
       </div>
-
-      <div class="protocol-grid">
-        <div class="num">11</div>
-        <div class="body">
-          <h3><a href="https://lens.iris.credit/posts/about-iris" target="_blank" rel="noopener" style="color:var(--ink); text-decoration:none; border-bottom:1px solid var(--accent);">Iris Credit</a> <span class="prelaunch-badge">Testnet live · mainnet next</span></h3>
-          <p>An <strong>intent-based fixed-rate origination layer</strong> built on existing variable-rate lending markets. A borrower signs the collateral, amount, duration, maximum rate and allowed venues. Bonded solvers compete through an off-chain RFQ; the winning quote settles on-chain, and that solver can refinance across allowed venues while guaranteeing the borrower&#x2019;s fixed repayment.</p>
-          <ul>
-            <li>The underlying venue provides the lending capital; the solver&#x2019;s shared bond covers negative carry when realized variable funding costs exceed the fixed quote.</li>
-            <li>No isolated fixed-maturity liquidity has to be bootstrapped. The tradeoff is a new dependency on solver pricing, active liability management and enough bonded capital to make the guarantee credible.</li>
-            <li>Announced 29 Apr 2026; curated testnet live 11 Aug 2026. Mainnet remains pending, with no public TVL or mainnet launch date disclosed.</li>
-          </ul>
-        </div>
-        <div class="edge"><span class="edge-label">Edge</span>Aggregates existing lending liquidity instead of splitting new capital across maturity pools.</div>
-      </div>
     </div>
 
-    <div class="glossary-bar" style="margin-top: 22px;">
-      <strong>Two honourable mentions on rate-setting.</strong> <strong style="color:var(--ink);">Spark</strong> (Sky / ex-MakerDAO) lends USDS at a governance-administered &ldquo;Transparent Rate&rdquo; &ndash; stable in the short run but changeable by governance, so <em>not</em> a true fixed term &ndash; yet at ~$4.7B it is larger than this entire list combined.<span class="sep">|</span><strong style="color:var(--ink);">Rheo</strong> (formerly Size Credit) runs a genuine order-book fixed-rate model on Base + Ethereum, but is now near-dormant (~$34k).
+    <div class="glossary-bar">
+      <strong>Honourable mentions.</strong> <strong class="plain">Spark</strong> (Sky / ex-MakerDAO) lends USDS at a governance-administered &ldquo;Transparent Rate&rdquo; &ndash; stable in the short run but changeable by governance, so <em>not</em> a true fixed term &ndash; yet SparkLend&#x2019;s ~$2.7B of net TVL is about six times this entire list.<span class="sep">|</span><strong class="plain">Rheo</strong> (formerly Size Credit) runs a genuine order-book fixed-rate model on Base + Ethereum, but is dormant (~$10k).<span class="sep">|</span><strong class="plain">Outside the eleven:</strong> on Solana, <strong class="plain">Kamino</strong> added fixed-rate, fixed-term borrowing in September 2026 (about $81M of such loans reported at end-November) and <strong class="plain">Loopscale</strong> runs an order book with ~$44M of TVL. Every protocol in this brief is on an EVM chain; that is the scope gap the next revision should close.
     </div>
 
-    <div class="footer"><span>08&ndash;11 · Four rate-setting models</span><span>Overlay · solver RFQ</span></div>
+    <div class="footer"><span>09&ndash;11 · Three rate-setting models</span><span>Overlay · borrower-set</span></div>
   </section>
 
-  <!-- ============ 11 – TOKENIZED T-BILLS ============ -->
-  <section class="slide">
-    <div class="top-bar" data-slide="11 / 13"><span>The institutional / RWA frontier · I</span></div>
-    <h2>Tokenized T-bills: the<br>on-chain <em>risk-free rate</em>.</h2>
-    <p class="subtitle">Every fixed borrowing rate is implicitly priced against a risk-free benchmark. On-chain, that benchmark now exists &ndash; a <strong>~$15B</strong> tokenized US-Treasury market yielding a blended <strong>~3.3%</strong>, and increasingly the collateral that backs on-chain credit.</p>
+  <!-- ============ 13 – TOKENIZED T-BILLS ============ -->
+  <section class="slide" id="rwa">
+    <div class="top-bar" data-slide="13 / 15"><span>The institutional / RWA frontier · I</span></div>
+    <h2>Tokenized T-bills: the <br>on-chain <em>risk-free rate</em>.</h2>
+    <p class="subtitle">Every fixed borrowing rate is implicitly priced against a risk-free benchmark. On-chain, that benchmark now exists &ndash; a <strong>~$14.5B</strong> tokenized US-Treasury market across some 120 products, yielding about <strong>3.7%</strong>, and increasingly the collateral that backs on-chain credit.</p>
 
-    <div class="two-col" style="margin-top: 8px;">
-      <div>
-        <h4>The category &ndash; ~$15B, mid-2026</h4>
-        <div class="waterfall">
-          <div class="tier senior"><span class="tier-name">Circle USYC</span><span class="tier-yield">~$3.07B</span></div>
-          <div class="tier senior"><span class="tier-name">BlackRock BUIDL</span><span class="tier-yield">~$2.37B</span></div>
-          <div class="tier mid"><span class="tier-name">Franklin Templeton BENJI</span><span class="tier-yield">~$2.4B</span></div>
-          <div class="tier mid"><span class="tier-name">Ondo USDY</span><span class="tier-yield">~$2.16B</span></div>
-          <div class="tier junior"><span class="tier-name">Superstate USTB</span><span class="tier-yield">~$838M</span></div>
-        </div>
-        <p style="font-size: 12.5px; color: var(--muted); margin-top: 10px;">Source: rwa.xyz, 21 Jun 2026 · ~82 products, blended ~3.3% 7-day APY. In 2026 Circle&#x2019;s USYC overtook BlackRock&#x2019;s BUIDL as the single largest.</p>
-      </div>
+    <div class="two-col section-gap-sm">
+      <figure class="figure">
+        <h4 class="figure-title">The five largest funds · 10 Dec 2026</h4>
+        <ol class="bars" style="--max: 2.37; --name-w: 190px; --val-w: 70px;">
+          <li style="--v: 2.37"><span class="b-name"><strong>Circle USYC</strong></span><span class="b-track"><span class="b-fill"></span><span class="b-val">$2.37B</span></span></li>
+          <li style="--v: 2.36"><span class="b-name"><strong>Ondo USDY</strong></span><span class="b-track"><span class="b-fill"></span><span class="b-val">$2.36B</span></span></li>
+          <li style="--v: 2.0"><span class="b-name"><strong>BlackRock BUIDL</strong></span><span class="b-track"><span class="b-fill"></span><span class="b-val">~$2.0B</span></span></li>
+          <li style="--v: 1.65"><span class="b-name"><strong>Franklin Templeton iBENJI</strong></span><span class="b-track"><span class="b-fill"></span><span class="b-val">$1.65B</span></span></li>
+          <li style="--v: 1.23"><span class="b-name"><strong>Franklin Templeton BENJI</strong></span><span class="b-track"><span class="b-fill"></span><span class="b-val">$1.23B</span></span></li>
+        </ol>
+        <figcaption>Source: rwa.xyz league table as reported on 10 Dec 2026 &ndash; 123 products, ~$14.5B in total; average 7-day yield ~3.7% in early December. The top spot changed hands several times in 2026, and on this date USYC led USDY by less than half a percent. An earlier edition&#x2019;s &ldquo;BENJI ~$2.4B&rdquo; had merged Franklin Templeton&#x2019;s two funds.</figcaption>
+      </figure>
       <div>
         <h4>The DeFi-native issuers</h4>
-        <p style="font-size: 13.5px;"><strong>Ondo</strong> &ndash; OUSG (~$551M) + USDY (~$2.16B). Now building <strong>Ondo Chain</strong> and <strong>Ondo Global Markets</strong> (430+ tokenized stocks/ETFs; Franklin Templeton and MetaMask onboard) &ndash; its biggest 2026 thrust.</p>
-        <p style="font-size: 13.5px;"><strong>Superstate</strong> &ndash; USTB (~$838M, now <em>Invesco</em>-managed) + USCC crypto-carry (~$267M, now <em>Bitwise</em>). Coinbase Asset Management partnership.</p>
-        <p style="font-size: 13.5px;"><strong>OpenEden</strong> &ndash; TBILL (~$214M, reserves rated <em>S&amp;P AA+</em>) + USDO stablecoin (~$33M). Backed by Ripple and Anchorage.</p>
+        <p class="small"><strong>Ondo</strong> &ndash; USDY (~$2.36B) + OUSG (~$309M). It dropped its own layer-1 plan in July 2026: Ondo Chain became <strong>Ondo Network</strong>, an execution layer that settles on Ethereum. <strong>Ondo Global Markets</strong> (430+ tokenized stocks/ETFs; Franklin Templeton and MetaMask onboard) remains its biggest 2026 thrust.</p>
+        <p class="small"><strong>Superstate</strong> &ndash; USTB (~$594M, <em>Invesco</em>-managed) + USCC crypto-carry (~$259M at last count in May, <em>Bitwise</em>-managed). Coinbase Asset Management partnership.</p>
+        <p class="small"><strong>OpenEden</strong> &ndash; TBILL (~$295M; the fund is rated <em>AA+f / S1+</em> by S&amp;P) + USDO stablecoin (~$14M). Backed by Ripple and Anchorage.</p>
+        <p class="note">Issuer figures: rwa.xyz via press, October&ndash;December 2026 unless dated otherwise.</p>
       </div>
     </div>
 
-    <div class="callout" style="margin-top: 22px;">
-      <p style="margin:0;"><strong>Why it&#x2019;s here:</strong> these are not borrowing venues &ndash; they are the fixed-income <em>floor</em> the rest of the stack is priced against, and the collateral that increasingly backs on-chain fixed-rate credit.</p>
+    <div class="callout section-gap-sm">
+      <p><strong>Why it&#x2019;s here:</strong> these are not borrowing venues &ndash; they are the fixed-income <em>floor</em> the rest of the stack is priced against, and the collateral that increasingly backs on-chain fixed-rate credit.</p>
     </div>
-    <div class="footer"><span>RWA frontier I · tokenized Treasuries</span><span>AUM: rwa.xyz, Jun 2026</span></div>
+    <div class="footer"><span>RWA frontier I · tokenized Treasuries</span><span>AUM: rwa.xyz, Dec 2026</span></div>
   </section>
 
-  <!-- ============ 12 – INSTITUTIONAL CREDIT & RWA TRANCHING ============ -->
-  <section class="slide">
-    <div class="top-bar" data-slide="12 / 13"><span>The institutional / RWA frontier · II</span></div>
-    <h2>Where fixed-rate meets<br><em>real balance sheets</em>.</h2>
+  <!-- ============ 14 – INSTITUTIONAL CREDIT & RWA TRANCHING ============ -->
+  <section class="slide" id="credit">
+    <div class="top-bar" data-slide="14 / 15"><span>The institutional / RWA frontier · II</span></div>
+    <h2>Where fixed-rate meets <br><em>real balance sheets</em>.</h2>
 
-    <div style="margin-top: 8px;">
+    <div class="protocol-stack">
       <div class="protocol-grid">
         <div class="num">A</div>
         <div class="body">
           <h3>Maple Finance</h3>
-          <p>The scale leader in on-chain institutional credit: RWA-focused, fixed-term, fixed-rate <strong>private credit</strong> through permissioned pools run by credit underwriters, plus the permissionless <strong>Syrup</strong> (syrupUSDC) yield token. ~$2.1B TVL across Ethereum and Solana; ~$12B cumulative loans at ~99% repayment (note the 2022 Orthogonal ~$36M default).</p>
+          <p>The scale leader in on-chain institutional credit: RWA-focused, fixed-term, fixed-rate <strong>private credit</strong> through permissioned pools run by credit underwriters, plus the permissionless <strong>Syrup</strong> (syrupUSDC) yield token. <strong>~$1.6B TVL</strong>, down from a $3.25B peak in October 2025, on Ethereum and Solana with newer deployments on Bitcoin, XRPL and Hyperliquid. More than $20B of cumulative loans by its own count at ~99% repayment (note the 2022 Orthogonal ~$36M default).</p>
         </div>
         <div class="edge"><span class="edge-label">Edge</span>The biggest real institutional loan book in DeFi.</div>
       </div>
@@ -1212,58 +1980,75 @@
         <div class="num">B</div>
         <div class="body">
           <h3>Centrifuge</h3>
-          <p>The flagship <strong>RWA-tranching</strong> name. Centrifuge V3 tokenizes funds and private credit as composable <strong>deRWA</strong> tokens across ~9 EVM chains (plus Solana and Stellar). Headline funds: <strong>JAAA</strong> &ndash; the Janus Henderson Anemoy AAA CLO fund (&gt;$1B, seeded with $1B from Sky&#x2019;s Grove) &ndash; and <strong>SPXA</strong>, the first licensed tokenized S&amp;P 500 index fund. ~$1.63B TVL.</p>
+          <p>The flagship <strong>RWA-tranching</strong> name. Centrifuge V3 tokenizes funds and private credit as composable <strong>deRWA</strong> tokens across ~9 EVM chains (plus Solana and Stellar). Headline funds: <strong>JAAA</strong> &ndash; the Janus Henderson Anemoy AAA CLO fund, seeded with $1B from Sky&#x2019;s Grove &ndash; and <strong>SPXA</strong>, the first licensed tokenized S&amp;P 500 index fund.</p>
+          <ul>
+            <li><strong>2026 went the other way.</strong> Its two anchor allocators redeemed &ndash; Grove nearly all of the JTRSY Treasury fund, Ethena most of its JAAA. Centrifuge&#x2019;s own end-Q3 count was <strong>~$1.0B</strong>, down 38% on the quarter, and DefiLlama&#x2019;s tracking of Anemoy, its fund issuer, fell from $871M on 1 August to ~$20M by mid-December. The earlier edition&#x2019;s ~$1.63B no longer holds.</li>
+          </ul>
         </div>
-        <div class="edge"><span class="edge-label">Edge</span>Senior/junior tranching of <em>real</em> institutional assets &ndash; the closest thing to TradFi structured credit on-chain.</div>
+        <div class="edge"><span class="edge-label">Edge</span>Senior/junior tranching of <em>real</em> institutional assets &ndash; and a live lesson in allocator concentration.</div>
       </div>
 
       <div class="protocol-grid">
         <div class="num">C</div>
         <div class="body">
           <h3>Clearpool</h3>
-          <p>Began as uncollateralized institutional borrower pools; now repositioning around tokenized RWA credit and its own <strong>Ozean</strong> RWA L2. ~$27M TVL, now mostly on Flare &ndash; small today, an early bet on the RWA-rollup thesis rather than a scaled lender.</p>
+          <p>Began as uncollateralized institutional borrower pools; now repositioning around tokenized RWA credit, with a CPOOL&rarr;CLEAR token migration running to February 2027. About <strong>$10M of loans</strong> outstanding. Its T-Pool Treasury product held ~$14M until early December and reads zero on DefiLlama since 16 December &ndash; unexplained so far, so treat it as a tracking question rather than a fact.</p>
         </div>
-        <div class="edge"><span class="edge-label">Edge</span>A pivot in progress &ndash; watch the chain, not the current TVL.</div>
+        <div class="edge"><span class="edge-label">Edge</span>A pivot in progress &ndash; still looking for its scale.</div>
       </div>
     </div>
 
-    <div class="callout" style="margin-top: 20px;">
+    <div class="callout section-gap-sm">
       <h4>The institutional / RWA read</h4>
-      <p style="margin:0;">For an institutional or RWA builder, <em>this</em> tier &ndash; not the DeFi-native primitives &ndash; is where the real balance sheets sit: permissioned credit, tokenized funds, and senior/junior tranching of real-world assets, with tokenized Treasuries increasingly posted as collateral. But scale is not safety: <strong>Goldfinch</strong>, once the flagship of undercollateralized RWA credit, wound down in June 2026 after defaults across its ~$100M loan book (see the graveyard, next page). What separates Maple&#x2019;s ~99% repayment record from Goldfinch&#x2019;s is underwriting, not tokenization.</p>
+      <p>For an institutional or RWA builder, <em>this</em> tier &ndash; not the DeFi-native primitives &ndash; is where the real balance sheets sit: permissioned credit, tokenized funds, and senior/junior tranching of real-world assets, with tokenized Treasuries increasingly posted as collateral. But scale is not safety. <strong>Goldfinch</strong>, once the flagship of undercollateralized RWA credit, wound down in June 2026 after defaults across its ~$100M loan book (see the graveyard, next page); what separates Maple&#x2019;s repayment record from Goldfinch&#x2019;s is underwriting, not tokenization. And Centrifuge&#x2019;s year shows the other risk up here: when two allocators are most of the book, they are also most of the exit.</p>
     </div>
-    <div class="footer"><span>RWA frontier II · credit &amp; tranching</span><span>TVL: DefiLlama, Jun 2026</span></div>
+    <div class="footer"><span>RWA frontier II · credit &amp; tranching</span><span>TVL: DefiLlama, 18 Dec 2026</span></div>
   </section>
 
-  <!-- ============ 13 – ADJACENT & WOUND DOWN ============ -->
-  <section class="slide">
-    <div class="top-bar" data-slide="13 / 13"><span>Adjacent, related &amp; retired</span></div>
+  <!-- ============ 15 – ADJACENT & WOUND DOWN ============ -->
+  <section class="slide" id="graveyard">
+    <div class="top-bar" data-slide="15 / 15"><span>Adjacent, related &amp; retired</span></div>
     <h2>The neighbours &ndash; and the <em>graveyard</em>.</h2>
 
-    <div class="two-col">
+    <figure class="figure">
+      <h4 class="figure-title">Five years of fixed-rate casualties, in order</h4>
+      <ol class="timeline">
+        <li><time datetime="2021-11">Nov 2021</time><span><strong>Notional</strong> peaks near $976M</span></li>
+        <li class="is-end"><time datetime="2023-12">Dec 2023</time><span><strong>Yield Protocol</strong> winds down</span></li>
+        <li class="is-end"><time datetime="2025-06">Jun 2025</time><span><strong>DELV</strong> (ex-Element) winds down</span></li>
+        <li class="is-end"><time datetime="2025-11">Nov 2025</time><span><strong>Notional</strong> winds down after the Balancer hack</span></li>
+        <li class="is-end"><time datetime="2026-06">Jun 2026</time><span><strong>Goldfinch</strong> votes itself into maintenance mode</span></li>
+        <li><time datetime="2026-08">Aug 2026</time><span><strong>Term Finance</strong> exploited for $8.5M</span></li>
+        <li><time datetime="2026-10">Oct 2026</time><span><strong>TermMax</strong> tracked TVL falls 97% in five days</span></li>
+      </ol>
+      <div class="timeline-key"><span class="k-end">wound down</span><span>event &ndash; protocol still operating</span></div>
+    </figure>
+
+    <div class="two-col section-gap">
       <div>
-        <h4>DeFi-native tranching <span style="text-transform:none; letter-spacing:0; color:var(--muted);">(related but distinct)</span></h4>
-        <p style="font-size: 13.5px;">These create fixed / prioritized <em>yield</em> via senior/junior tranching rather than direct fixed-rate borrowing: <strong>Strata</strong>, <strong>Knox</strong>. For RWA tranching at scale, see <strong>Centrifuge</strong> on the previous page.</p>
-        <div class="callout" style="margin-top: 18px;">
+        <h4>DeFi-native tranching <span class="h4-aside">(related but distinct)</span></h4>
+        <p class="small">These create fixed / prioritized <em>yield</em> via senior/junior tranching rather than direct fixed-rate borrowing: <strong>Strata</strong>, <strong>Royco Dawn</strong>, <strong>Knox</strong>. For RWA tranching at scale, see <strong>Centrifuge</strong> on the previous page; the sister brief at <a href="https://trancheprotocol.com/" target="_blank" rel="noopener">trancheprotocol.com</a> covers the category.</p>
+        <div class="callout section-gap-sm">
           <h4>Moved up a tier</h4>
-          <p style="margin:0;">Maple, Clearpool and the tokenized-Treasury issuers now sit in the institutional / RWA frontier (pages 11&ndash;12) &ndash; that is where the real balance sheets are.</p>
+          <p>Maple, Clearpool and the tokenized-Treasury issuers now sit in the institutional / RWA frontier (pages 13&ndash;14) &ndash; that is where the real balance sheets are.</p>
         </div>
+        <h4 class="section-gap-sm">Removed from the list</h4>
+        <ul class="plain-list">
+          <li><strong>Pendle</strong> &amp; yield-tokenization peers &ndash; fix <em>yield</em>, not borrowing.</li>
+          <li><strong>Flashstake</strong> &ndash; yield-side and effectively defunct (~$32K TVL).</li>
+          <li><strong>Contango</strong> &ndash; pivoted to <strong>variable-rate</strong> looping; no longer fixed-rate.</li>
+          <li><strong>Royco</strong> &ndash; was an &ldquo;incentivized action market&rdquo;; its new Dawn product is tranching, so it moves to the list above rather than into the eleven.</li>
+        </ul>
       </div>
       <div>
         <h4>Wound down / dormant</h4>
-        <ul style="padding-left: 18px;">
-          <li><strong>Notional Finance</strong> (fCash zero-coupon bonds) &ndash; the former category leader (~$843M, ~94% on Arbitrum), <strong>wound down after the November 2025 Balancer hack</strong>.</li>
+        <ul class="plain-list">
+          <li><strong>Notional Finance</strong> (fCash zero-coupon bonds) &ndash; the former category leader. It peaked near <strong>$976M in November 2021</strong>; by the November 2025 Balancer hack its live version held about $6M, and it <strong>wound down within weeks</strong>. <span class="muted">Correction: earlier editions quoted ~$843M at the end. That was a misreading of a residual balance of $843.</span></li>
           <li><strong>Yield Protocol</strong> (fyTokens) &ndash; wound down Dec 2023.</li>
-          <li><strong>Element Finance &rarr; DELV</strong> &ndash; the whole effort wound down Mar 2025 (not just a rebrand).</li>
-          <li><strong>88mph</strong> &ndash; technically live, very low activity.</li>
-          <li><strong>Goldfinch</strong> &ndash; the a16z-backed undercollateralized RWA-credit pioneer <strong>collapsed in June 2026</strong>: after defaults and restructurings across a ~$100M loan book (~$56M still outstanding, only ~$1.6M TVL left), governance vote GIP-87 passed 100% to wind down <strong>Goldfinch Prime</strong> and put the protocol in maintenance mode. GFI is down ~99.8% from its 2022 high; depositors report ~30% recoveries with a 2yr+ horizon for the rest.</li>
-          <li><strong>TrueFi</strong> &ndash; uncollateralized-lending pioneer, now ~dormant (~$22K TVL); attempting an RWA reinvention (Trinity).</li>
-        </ul>
-        <h4 style="margin-top: 22px;">Removed from the v3 list</h4>
-        <ul style="padding-left: 18px;">
-          <li><strong>Pendle</strong> &amp; yield-tokenization peers &ndash; fix <em>yield</em>, not borrowing.</li>
-          <li><strong>Flashstake</strong> &ndash; yield-side and effectively defunct (~$38K TVL).</li>
-          <li><strong>Contango</strong> &ndash; pivoted to <strong>variable-rate</strong> looping; no longer fixed-rate.</li>
-          <li><strong>Royco</strong> &ndash; an &ldquo;incentivized action market,&rdquo; not a tranche protocol.</li>
+          <li><strong>Element Finance &rarr; DELV</strong> &ndash; the whole effort began winding down in June 2025 (not just a rebrand).</li>
+          <li><strong>88mph</strong> &ndash; technically live, very low activity (~$0.3M).</li>
+          <li><strong>Goldfinch</strong> &ndash; the a16z-backed undercollateralized RWA-credit pioneer <strong>collapsed in June 2026</strong>: after defaults and restructurings across a ~$100M loan book (~$56M still outstanding at the time), governance vote GIP-87 wound down <strong>Goldfinch Prime</strong> and put the protocol in maintenance mode. About $1.2M of TVL is left, GFI is down ~99.8% from its 2022 high, and depositor recoveries so far are partial with a multi-year horizon for the rest.</li>
+          <li><strong>TrueFi</strong> &ndash; uncollateralized-lending pioneer, dormant as a lender (~$22K TVL). In March 2026 its DAO voted to wind up the TrueFi Foundation and rebrand as <strong>Brila</strong>, swapping TRU for a new BRLA token.</li>
         </ul>
       </div>
     </div>
@@ -1271,20 +2056,28 @@
   </section>
 
   <!-- ============ CLOSING ============ -->
-  <section class="slide closing dark">
-    <div class="top-bar" data-slide=""><span style="color:#B5AC9D;">Fixed-Rate Borrowing · DeFi</span><span class="logo" style="color:#F2EBDD;">Rate<span class="dot">.</span>Lock</span></div>
+  <section class="slide closing dark" id="closing">
+    <div class="top-bar" data-slide=""><span>Fixed-Rate Borrowing · DeFi</span><span class="logo">Rate<span class="dot">.</span>Lock</span></div>
 
-    <h1 style="margin-top: 24px;">The DeFi-native fixed-rate field is<br>still a <em>niche</em>. The institutional money<br>has already moved <em>next door</em><span class="accent-dot">.</span></h1>
+    <h1>The DeFi-native fixed-rate field <br>finally has a <em>leader</em>. The institutional <br>money is still <em>next door</em><span class="accent-dot">.</span></h1>
 
-    <p class="subtitle" style="color:#B5AC9D; max-width: 880px; margin-top: 8px;">The honest take: by net TVL the live DeFi-native field is <strong>Wildcat</strong> (~$150M) and <strong>Liquity V2</strong> (~$74M), and not much else &ndash; <strong>Fira</strong>&#x2019;s headline nets to ~$5M, Notional is gone, and <strong>Morpho Midnight</strong> finally shipped in July only to draw ~$1.9M. <strong>Iris Credit</strong> attacks the supply bottleneck from the other direction: do not build fixed-rate pools at all; make bonded solvers transform existing variable-rate liquidity into fixed-rate loans. That is the most interesting new mechanism here, but a curated testnet is not evidence of public demand. The real balance sheets still sit next door, in ~$15B of tokenized Treasuries and the <strong>Maple</strong> / <strong>Centrifuge</strong> credit tier. So the open question is not whether fixed-rate borrowing matters &ndash; in TradFi it is most of credit &ndash; but whether solver-based origination can bring volume that isolated fixed-term markets could not.</p>
+    <p class="subtitle">The honest take, revised: by net TVL the live DeFi-native field is now <strong>Morpho Midnight</strong> (~$202M) and <strong>Wildcat</strong> (~$129M outstanding), and three-quarters of the money is in those two. This brief&#x2019;s August verdict on Midnight &ndash; shipped, ignored &ndash; did not survive the autumn. But the net growth is one protocol: without it the other ten, taken together, shrank by a third in 2026. Wildcat, Fira and Exactly grew; <strong>Term</strong> was exploited, <strong>TermMax</strong>&#x2019;s tracked liquidity went and <strong>Liquity V2</strong> fell two-thirds. <strong>IRIS</strong> attacks the supply bottleneck from the other direction &ndash; do not build fixed-rate pools at all; bond solvers to turn existing variable-rate liquidity into fixed-rate loans. It is the most interesting new mechanism here and it is live, but it has published no volume, so it is a design and not yet a market. The real balance sheets still sit next door, in ~$14.5B of tokenized Treasuries and the <strong>Maple</strong> credit tier. So the open question has changed. It is no longer whether anyone wants on-chain fixed-rate borrowing &ndash; Midnight answered that &ndash; but whether the demand is broad or just one well-distributed order book, what it costs to leave a fixed term early, and whether solver-based origination can add volume that isolated fixed-term markets could not.</p>
+
+    <figure class="figure scale">
+      <div class="units" style="--cols: 17" role="img" aria-label="34 squares: one highlighted for the DeFi-native fixed-rate field, 33 for tokenized Treasuries">
+        <i class="is-key"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
+      <p><b>One square is the whole DeFi-native fixed-rate field</b> (~$437M). The other 33 are tokenized Treasuries (~$14.5B).</p>
+    </figure>
 
     <div class="closing-stats">
-      <div class="stat-block"><div class="stat-sm"><span class="accent">11</span></div><p>core protocols · 10 live, Iris next</p></div>
-      <div class="stat-block"><div class="stat-sm"><span class="accent">~$300M</span></div><p>native field size · Wildcat leads (~$150M)</p></div>
-      <div class="stat-block"><div class="stat-sm"><span class="accent">~$15B</span></div><p>tokenized Treasuries next door</p></div>
-      <div class="stat-block"><div class="stat-sm"><span class="accent">~$1.9M</span></div><p>Morpho Midnight, live since 21 Jul</p></div>
+      <div class="stat-block"><div class="stat-sm"><span class="accent">11</span></div><p>core protocols · all live, IRIS the newest</p></div>
+      <div class="stat-block"><div class="stat-sm"><span class="accent">~$437M</span></div><p>native field size · 76% in two names</p></div>
+      <div class="stat-block"><div class="stat-sm"><span class="accent">~$14.5B</span></div><p>tokenized Treasuries next door</p></div>
+      <div class="stat-block"><div class="stat-sm"><span class="accent">~$202M</span></div><p>Morpho Midnight, from ~$1.9M in August</p></div>
     </div>
-    <div class="footer"><span style="color:#B5AC9D;">By <a href="https://www.linkedin.com/in/mishablank/" target="_blank" rel="noopener" style="color:#F2EBDD; text-decoration:none; border-bottom:1px solid var(--accent);">Mike Blank</a> · R3 landscape brief</span><span style="color:#B5AC9D;">Verified June 2026 · rev. Aug 2026 · DefiLlama + protocol docs</span></div>
+    <div class="footer"><span>By <a href="https://www.linkedin.com/in/mishablank/" target="_blank" rel="noopener">Mike Blank</a> · R3 landscape brief</span><span>Data as of 18 Dec 2026 · first published June 2026 · DefiLlama + protocol docs</span></div>
   </section>
 
 </div>
