@@ -75,6 +75,31 @@ class IrisContentTest(unittest.TestCase):
         )
         self.assertIn(source, self.readme)
 
+    def test_iris_mechanics_are_sourced_to_docs_and_contracts(self) -> None:
+        # Venues, bond sizing and exit terms are read at source, not from press.
+        self.assertNotIn("Per launch coverage", self.html)
+        self.assertNotIn("launch coverage listed", self.html)
+        for source in ("https://docs.iris.credit/", "https://github.com/iris-credit/iris-core"):
+            self.assertIn(source, self.html)
+            self.assertIn(source, self.readme)
+        self.assertIn("every pair but wstETH / USDT", self.html)
+        self.assertIn("IRIS docs and contracts, read 19 Dec 2026", self.html)
+
+    def test_iris_bond_is_sized_and_its_limits_stated(self) -> None:
+        # 8.346e13 per day (WAD) for USDC: 0.0083% a day, 0.25% over 30 days.
+        slope_per_day = 83460000000000 / 1e18
+        self.assertEqual(f"{slope_per_day * 100:.4f}%", "0.0083%")
+        self.assertEqual(f"{slope_per_day * 30 * 100:.2f}%", "0.25%")
+        self.assertLess(slope_per_day * 365 * 100, 3.1)  # points of rate covered
+        self.assertGreater(slope_per_day * 365 * 100 * 0.9, 2.7)  # at the 90% bond LLTV
+        self.assertIn("0.0083% of the debt per day of term", self.html)
+        self.assertIn("about 0.25% of principal on a 30-day loan", self.html)
+        self.assertIn("just under three points above the quote", self.html)
+        self.assertIn("used up 90% of the bond", self.html)
+        self.assertIn("you cannot see it coming from your side", self.html)
+        self.assertIn("one day to two years", self.html)
+        self.assertIn("about 0.25% of principal on a 30-day USDC loan", self.readme)
+
     def test_readme_inventory_matches_the_brief(self) -> None:
         self.assertIn("## The eleven protocols", self.readme)
         self.assertIn("IRIS", self.readme)
