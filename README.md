@@ -120,7 +120,9 @@ python3 -m http.server 8000
 
 The site is hosted on **Cloudflare Workers** with the static-assets integration, wired to this repository. Push to `main` and the live site rebuilds within seconds – there is no manual deploy step and no CI workflow in the repo.
 
-[`.assetsignore`](.assetsignore) keeps `.git`, `.gitignore`, `.wrangler`, `.claude`, `wrangler.jsonc` and itself out of the uploaded asset bundle. Anything added to the repo that should not be publicly fetchable needs a line there. Note that the Worker configuration itself lives in the Cloudflare dashboard rather than a committed `wrangler.jsonc`, which is also why the Workers Builds check fails on non-`main` branches: there is nothing in the branch for it to build from.
+[`wrangler.jsonc`](wrangler.jsonc) is the whole deploy configuration: the Worker's name, a compatibility date, and the repository root as the assets directory. It is the same config `wrangler deploy` used to generate on the fly at build time. Committing it means two things. Branch builds, which run `wrangler versions upload` and do no auto-detection, now succeed and upload a preview version of each pull request instead of failing. And production no longer depends on what the newest `wrangler` decides to detect. The Worker's name must match the one in the Cloudflare dashboard; the custom domain is attached there, not in this file.
+
+[`.assetsignore`](.assetsignore) keeps `.git`, `.gitignore`, `.wrangler`, `.claude`, `wrangler.jsonc`, `README.md` and itself out of the uploaded asset bundle. Anything added to the repo that should not be publicly fetchable needs a line there.
 
 ## Editing conventions
 

@@ -3,4 +3,5 @@
 .wrangler
 .claude
 wrangler.jsonc
+README.md
 .assetsignore
