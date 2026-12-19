@@ -1711,13 +1711,13 @@
       <li>
         <div class="f-who">Solvers</div>
         <div class="f-verb">Quote</div>
-        <p>Registered solvers compete to quote one fixed rate. The best signed quote comes back in about three seconds.</p>
+        <p>Registered solvers compete to quote one fixed rate. IRIS says the best signed quote is back in about three seconds; per its docs it stays good for about two minutes.</p>
         <span class="f-fact">An RFQ, not a pool</span>
       </li>
       <li>
         <div class="f-who">Venue</div>
         <div class="f-verb">Open</div>
-        <p>The loan itself opens on Aave&#x2019;s or Morpho&#x2019;s existing variable-rate markets &ndash; the deepest liquidity already on-chain.</p>
+        <p>The loan opens in its own &ldquo;pod&rdquo; on Aave V3, SparkLend or Morpho Blue &ndash; existing variable-rate markets, the deepest liquidity already on-chain.</p>
         <span class="f-fact">No new lending pool</span>
       </li>
       <li>
@@ -1729,7 +1729,8 @@
     </ol>
 
     <div class="two-col section-gap">
-      <figure class="figure">
+      <div>
+        <figure class="figure">
         <h4 class="figure-title">How the quote holds · illustrative schematic, not market data</h4>
         <div class="schematic-plot">
           <svg viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="sc-keep" d="M0 80 L0 96 L30 90 L55 98 L80 85 L85.9 80 Z"/><path class="sc-keep" d="M205.5 80 L222 92 L245 102 L270 94 L300 100 L300 80 Z"/><path class="sc-pay" d="M85.9 80 L100 68 L120 48 L140 32 L160 42 L180 64 L200 76 L205.5 80 Z"/><path class="sc-var" vector-effect="non-scaling-stroke" d="M0 96 L30 90 L55 98 L80 85 L100 68 L120 48 L140 32 L160 42 L180 64 L200 76 L222 92 L245 102 L270 94 L300 100"/><path class="sc-fixed" vector-effect="non-scaling-stroke" d="M0 80 L300 80"/></svg>
@@ -1741,17 +1742,20 @@
         <div class="schematic-axes"><span>day 1</span><span>days of the loan &rarr;</span><span>maturity</span></div>
         <figcaption>A drawing of the mechanism, not a price history: no rates on this chart are real. The borrower pays the fixed quote throughout. When the venue&#x2019;s variable rate is under the quote the solver earns the gap; when it is over, the bond covers it.</figcaption>
       </figure>
-
-      <div>
-        <h4>What it removes</h4>
+        <h4 class="section-gap-sm">What it removes</h4>
         <ul class="plain-list small">
           <li><strong>The pool.</strong> No fixed-maturity liquidity has to be bootstrapped; the capital is already sitting in Aave and Morpho.</li>
-          <li><strong>The calendar.</strong> Terms are quoted per request &ndash; any number of days, 1 to 90 at launch &ndash; instead of a handful of expiry dates.</li>
+          <li><strong>The calendar.</strong> Terms are quoted per request &ndash; any number of days &ndash; instead of a handful of expiry dates. Launch coverage said 1 to 90; the contract accepts one day to two years.</li>
           <li><strong>The matched lender.</strong> Nobody has to show up on the other side of each trade.</li>
         </ul>
-        <h4 class="section-gap-sm">What it adds</h4>
+      </div>
+
+      <div>
+        <h4>What it adds</h4>
         <ul class="plain-list small">
-          <li><strong>A solver to trust.</strong> The fixed rate is only as good as the bond behind it. Per launch coverage, if floating costs erode a bond far enough anyone can liquidate it; the fixed rate then ends and the borrower is back on the venue&#x2019;s variable rate.</li>
+          <li><strong>A solver to trust &ndash; up to its bond.</strong> The fixed rate is only as good as the bond behind it, and the minimum is thin: 0.0083% of the debt per day of term for USDC, about 0.25% of principal on a 30-day loan. That absorbs a variable rate averaging just under three points above the quote for the whole term. Solvers may post more.</li>
+          <li><strong>A rate that can stop being fixed.</strong> Once floating costs have used up 90% of the bond, anyone can liquidate it. The fixed rate ends and the borrower carries the venue&#x2019;s variable rate, collateral untouched. IRIS&#x2019;s docs are plain about it: &ldquo;you cannot see it coming from your side.&rdquo;</li>
+          <li><strong>A venue that can change under you.</strong> The solver may move the loan between the venues the borrower allowed. The rate holds; the liquidation threshold, penalty and oracle become the new venue&#x2019;s.</li>
           <li><strong>Pricing you cannot see.</strong> Quotes are made per request, so there is no public curve to benchmark against &ndash; the opposite of Midnight&#x2019;s open offer book.</li>
         </ul>
       </div>
@@ -1759,10 +1763,11 @@
 
     <div class="callout section-gap">
       <h4>Status check &ndash; read this</h4>
-      <p>Live on Ethereum since <strong>10 November 2026</strong>, lending USDC or USDT against <strong>wstETH, cbBTC and WBTC</strong>; launch coverage listed Aave V3 and SparkLend for all six pairs and Morpho Blue for five. IRIS has published no TVL or loan volume since launch, and it does not appear on DefiLlama &ndash; its loans sit inside Aave&#x2019;s and Morpho&#x2019;s own numbers &ndash; so it is the one protocol here that cannot yet be sized. On exits, the team says early repayment that charges only for the days used is &ldquo;the direction we&#x2019;re heading next&rdquo;. It is not there yet: as launched, a borrower who repays early still owes interest for the full agreed term &ndash; the same behaviour its Midnight analysis measures on the previous page.</p>
+      <p>Live on Ethereum since <strong>10 November 2026</strong>, lending USDC or USDT against <strong>wstETH, cbBTC and WBTC</strong>; its <a href="https://docs.iris.credit/home/user-guide/supported-markets" target="_blank" rel="noopener">docs</a> list Aave V3 and SparkLend for all six pairs and Morpho Blue for five &ndash; every pair but wstETH / USDT. IRIS has published no TVL or loan volume since launch, and it does not appear on DefiLlama &ndash; its loans sit inside Aave&#x2019;s and Morpho&#x2019;s own numbers &ndash; so it is the one protocol here that cannot yet be sized. On exits, the team says early repayment that charges only for the days used is &ldquo;the direction we&#x2019;re heading next&rdquo;. It is not there yet. The docs&#x2019; own example: &ldquo;Repaying on day 10 of a 30-day loan returns your collateral sooner and still costs 30 days of interest&rdquo; &ndash; the same behaviour its Midnight analysis measures on the previous page. Staying late is priced too: an overdue rate is added through a grace period of up to 30 days, after which anyone can close the loan against the collateral.</p>
+      <p class="note">Venues, bond sizing, liquidation and exit terms are read from <a href="https://docs.iris.credit/" target="_blank" rel="noopener">IRIS&#x2019;s documentation</a> and its <a href="https://github.com/iris-credit/iris-core" target="_blank" rel="noopener">iris-core</a> contracts on 19 December 2026. The three-second quote time and the Midnight exit analysis are IRIS&#x2019;s own statements. The sister brief reads the same bond as a first-loss tranche for rate risk: <a href="https://trancheprotocol.com/#fixed-rate-exits" target="_blank" rel="noopener">trancheprotocol.com</a>.</p>
     </div>
 
-    <div class="footer"><span>02 · IRIS</span><span>Solver RFQ · mechanism as described by the IRIS team, Dec 2026</span></div>
+    <div class="footer"><span>02 · IRIS</span><span>Solver RFQ · IRIS docs and contracts, read 19 Dec 2026</span></div>
   </section>
 
   <!-- ============ 09 – TERM FINANCE ============ -->
